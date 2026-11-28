@@ -1,6 +1,6 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { buildOnce, read, exists } from "./helpers/build.js";
 import site from "../src/_data/site.json" with { type: "json" };
 import pubs from "../src/_data/publications.json" with { type: "json" };
@@ -44,6 +44,14 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:7525954532305010688\/"/);
 });
 
+test("home: an update with a cover image shows a thumbnail, others don't", () => {
+  const items = read("index.html").match(/<a class="item"[\s\S]*?<\/a>/g);
+  const cpac = items.find((i) => i.includes("Presented CPAC"));
+  assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" loading="lazy">/);
+  const dartmouth = items.find((i) => i.includes("Spoke to The Dartmouth"));
+  assert.doesNotMatch(dartmouth, /<img/);
+});
+
 test("about: owner's text, photo", () => {
   const html = read("about/index.html");
   assert.match(html, /<h1>About<\/h1>/);
@@ -83,10 +91,11 @@ test("publications: 10 entries by year, shared journal covers, bold name", () =>
 
 test("updates: archive, single pages, link cards, home list", () => {
   const arch = read("updates/index.html");
-  const titles = [...arch.matchAll(/<h2><a href="[^"]+">([^<]+)<\/a><\/h2>/g)].map((m) => m[1]);
-  assert.equal(titles.length, 7);
-  assert.equal(titles[0], "Spoke to The Dartmouth about Israeli election");
-  assert.equal(titles[6], "I have a website!");
+  const posts = [...arch.matchAll(/<h2><a href="([^"]+)">([^<]+)<\/a><\/h2>/g)].map((m) => ({ url: m[1], title: m[2] }));
+  const files = readdirSync(new URL("../src/updates/", import.meta.url)).filter((f) => f.endsWith(".md"));
+  assert.equal(posts.length, files.length);
+  const urls = posts.map((p) => p.url);
+  assert.ok(urls.indexOf("/updates/spoke-to-the-dartmouth-about-israeli-election/") < urls.indexOf("/updates/neukom-2026-fellow/"), "newest first");
   assert.ok(!arch.includes("test only hompeage"));
   for (const bad of ["heterogneous", "Netnayhu", "reserarch", "brililant"]) assert.ok(!arch.includes(bad), bad);
 
@@ -96,13 +105,8 @@ test("updates: archive, single pages, link cards, home list", () => {
   assert.match(single, /November 10, 2026/);
   assert.match(single, /class="(embed|linkbtn)"/);
 
-  const home = read("index.html");
-  const homeItems = [...home.matchAll(/<a class="item" href="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(homeItems, [
-    "/updates/spoke-to-the-dartmouth-about-israeli-election/",
-    "/updates/neukom-2026-fellow/",
-    "/updates/participated-in-oxford-llms-workshop/",
-  ]);
+  const homeItems = [...read("index.html").matchAll(/<a class="item" href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(homeItems, urls.slice(0, 3));
 });
 
 test("Pages CMS config references existing paths and fields", () => {

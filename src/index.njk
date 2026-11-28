@@ -16,7 +16,7 @@ nav: home
   <div class="news">
     <h2>Updates</h2>
     {% for post in (collections.updates or []) | newestFirst | head(3) %}
-    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span>{{ post.data.title }}</a>
+    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span><b>{{ post.data.title }}</b>{% if post.data.image %}<img class="thumb" src="{{ post.data.image }}" alt="" loading="lazy">{% endif %}</a>
     {% endfor %}
     <a class="more" href="/updates/">All updates →</a>
   </div>

@@ -44,7 +44,7 @@ The layout works on phones. There the homepage becomes a single column (band, th
 
 The band holds "Welcome!", the homepage bio, your photo, and links to Google Scholar, Mail, Twitter, LinkedIn and Bluesky.
 
-Below it, the Updates column lists the 3 newest updates, one line each (date and title), each linking to the full post, followed by "All updates →".
+Below it, the Updates column lists the 3 newest updates, one line each (date and title, plus a small square thumbnail when the update has a cover image), each linking to the full post, followed by "All updates →".
 The right column has five cards, top to bottom:
 
 - NYT Crossword Streak. It counts up by itself every day, calculated from a start date you keep in the editor. The start date is October 8, 2023 (confirmed). The count is the number of days since that date, which matches the current site's 1,082 days on September 24, 2026. If the streak breaks, you change the start date.
