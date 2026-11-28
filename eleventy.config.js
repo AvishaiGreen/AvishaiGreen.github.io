@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { linkCards } from "./src/_lib/linkcards.js";
+import { boldName, groupByYear, findJournal } from "./src/_lib/pubs.js";
+import { readableDate, shortDate } from "./src/_lib/dates.js";
 
 let previews = {};
 
@@ -15,6 +17,15 @@ export default function (eleventyConfig) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     return linkCards(content, previews);
   });
+
+  eleventyConfig.addFilter("boldName", boldName);
+  eleventyConfig.addFilter("groupByYear", groupByYear);
+  eleventyConfig.addFilter("findJournal", findJournal);
+  eleventyConfig.addFilter("readableDate", readableDate);
+  eleventyConfig.addFilter("shortDate", shortDate);
+  eleventyConfig.addFilter("newestFirst", (arr) => [...arr].reverse());
+  eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
+  eleventyConfig.addFilter("tweetUrl", (u) => (u || "").replace(/^https:\/\/(www\.)?x\.com\//, "https://twitter.com/"));
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
