@@ -27,7 +27,7 @@ test("layout has header menu, CV link, footer and assets", () => {
   assert.match(html, /<footer/);
   assert.match(html, /\/assets\/css\/site\.css/);
   assert.match(html, /\/assets\/js\/site\.js/);
-  assert.doesNotMatch(html, /goatcounter/);
+  assert.match(html, /data-goatcounter="https:\/\/avishaigreen\.goatcounter\.com\/count"/);
 });
 
 test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
@@ -44,11 +44,10 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:7525954532305010688\/"/);
 });
 
-test("about: original text with review notes, photo", () => {
+test("about: owner's text, photo", () => {
   const html = read("about/index.html");
   assert.match(html, /<h1>About<\/h1>/);
-  assert.match(html, /Next year, I will begin a postdoctoral research fellowship at Dartmouth/);
-  assert.match(html, /class="review-note"/);
+  assert.match(html, /Neukom Postdoctoral Fellow at Dartmouth College/);
   assert.match(html, /\/assets\/img\/avishai\.png/);
   assert.doesNotMatch(html, /Welcome!/);
 });
