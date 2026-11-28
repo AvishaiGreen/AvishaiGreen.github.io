@@ -1,0 +1,15 @@
+{
+  "name": "avishai-green-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "previews": "node scripts/fetch-previews.mjs",
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "test": "node --test \"tests/*.test.js\"",
+    "check-links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}
