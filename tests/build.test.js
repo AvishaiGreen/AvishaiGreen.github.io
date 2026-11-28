@@ -4,6 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { buildOnce, read, exists } from "./helpers/build.js";
 import site from "../src/_data/site.json" with { type: "json" };
 import pubs from "../src/_data/publications.json" with { type: "json" };
+import home from "../src/_data/home.json" with { type: "json" };
 
 before(buildOnce);
 
@@ -34,14 +35,16 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   const html = read("index.html");
   assert.match(html, /<h1>Welcome!<\/h1>/);
   assert.match(html, /Quantitative Social Sciences/);
-  assert.match(html, /data-streak-start="2023-10-08"/);
+  assert.ok(html.includes(`data-streak-start="${home.streak_start}"`));
   assert.match(html, /src="\/assets\/js\/streak\.js"/);
   assert.match(html, /review\/custom_widget\/151519050\.currently-reading/);
-  assert.match(html, /Slow Horses/);
-  assert.match(html, /<blockquote class="twitter-tweet"[^>]*><a href="https:\/\/twitter\.com\/AvishaiGreen\/status\/2125973627141001631">View on X<\/a>/);
+  assert.ok(html.includes(home.watching.trim()), "watching");
+  const tweetId = home.latest_tweet.match(/status\/(\d+)/)[1];
+  assert.match(html, /<blockquote class="twitter-tweet"/);
+  assert.ok(html.includes(`/status/${tweetId}">View on X</a>`), "tweet");
   assert.match(html, /@avishaigreen on X →/);
   assert.match(html, /Avishai Green on LinkedIn →/);
-  assert.match(html, /href="https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:7525954532305010688\/"/);
+  assert.ok(html.includes(`href="${home.latest_linkedin}"`), "linkedin");
 });
 
 test("home: an update with a cover image shows a thumbnail, others don't", () => {
