@@ -1,0 +1,12 @@
+{
+  "journals": [
+    { "key": "ics", "name": "Information, Communication & Society", "cover": "/assets/img/covers/ics.jpg" },
+    { "key": "jcmc", "name": "Journal of Computer-Mediated Communication", "cover": "/assets/img/covers/jcmc.jpeg" },
+    { "key": "nms", "name": "New Media & Society", "cover": "/assets/img/covers/nms.png" },
+    { "key": "ijcs", "name": "International Journal of Cultural Studies", "cover": "/assets/img/covers/ijcs.png" },
+    { "key": "cpss", "name": "Workshop on Computational Linguistics for the Political and Social Sciences", "cover": "/assets/img/covers/cpss.png" },
+    { "key": "joc", "name": "Journal of Communication", "cover": "/assets/img/covers/joc.jpeg" },
+    { "key": "routledge", "name": "The Elections in Israel, 2019–2021 (Routledge)", "cover": "/assets/img/covers/routledge.jpg" },
+    { "key": "ssrn", "name": "SSRN", "cover": "/assets/img/covers/ssrn.jpeg" }
+  ]
+}
