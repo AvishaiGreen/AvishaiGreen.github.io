@@ -46,10 +46,21 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.ok(html.includes(`href="${home.latest_linkedin}"`), "linkedin");
 });
 
+test("home: X and LinkedIn posts are height-capped with a 'Read post' link", () => {
+  const html = read("index.html");
+  const x = html.match(/<div class="card x">[\s\S]*?<\/div>\s*<\/div>/)[0];
+  assert.match(x, /<div class="clip">\s*<blockquote class="twitter-tweet"/);
+  const tweetId = home.latest_tweet.match(/status\/(\d+)/)[1];
+  assert.ok(x.includes(`/status/${tweetId}" target="_blank" rel="noopener">Read post →</a>`), "x read link");
+  const lin = html.match(/<div class="card lin">[\s\S]*?<div class="links">[\s\S]*?<\/div>/)[0];
+  assert.match(lin, /<div class="lbody"><img class="limg"[^>]*><p class="ltext">/);
+  assert.ok(lin.includes(`<a href="${home.latest_linkedin}" target="_blank" rel="noopener">Read post →</a>`), "linkedin read link");
+});
+
 test("home: an update with a cover image shows a thumbnail, others don't", () => {
   const items = read("index.html").match(/<a class="item"[\s\S]*?<\/a>/g);
   const cpac = items.find((i) => i.includes("Presented CPAC"));
-  assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" width="64" height="64" loading="lazy">/);
+  assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" width="96" height="96" loading="lazy">/);
   const dartmouth = items.find((i) => i.includes("Spoke to The Dartmouth"));
   assert.doesNotMatch(dartmouth, /<img/);
 });

@@ -16,7 +16,7 @@ nav: home
   <div class="news">
     <h2>Updates</h2>
     {% for post in (collections.updates or []) | newestFirst | head(3) %}
-    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span><b>{{ post.data.title }}</b>{% if post.data.image %}<img class="thumb" src="{{ post.data.image }}" alt="" width="64" height="64" loading="lazy">{% endif %}</a>
+    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span><b>{{ post.data.title }}</b>{% if post.data.image %}<img class="thumb" src="{{ post.data.image }}" alt="" width="96" height="96" loading="lazy">{% endif %}</a>
     {% endfor %}
     <a class="more" href="/updates/">All updates →</a>
   </div>
@@ -42,8 +42,10 @@ nav: home
     {% if home.latest_tweet %}
     <div class="card x">
       <span class="lbl">On X</span>
-      <blockquote class="twitter-tweet" data-conversation="none" data-dnt="true" data-width="300"><a href="{{ home.latest_tweet | tweetUrl }}">View on X</a></blockquote>
-      <a class="follow" href="https://x.com/AvishaiGreen">@avishaigreen on X →</a>
+      <div class="clip">
+        <blockquote class="twitter-tweet" data-conversation="none" data-dnt="true" data-width="300"><a href="{{ home.latest_tweet | tweetUrl }}">View on X</a></blockquote>
+      </div>
+      <div class="links"><a href="{{ home.latest_tweet | tweetUrl }}" target="_blank" rel="noopener">Read post →</a><a href="https://x.com/AvishaiGreen">@avishaigreen on X →</a></div>
     </div>
     {% endif %}
 
@@ -54,10 +56,9 @@ nav: home
       {% if lp %}
       <a class="lpost" href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">
         <div class="lhead">{% include "icons/linkedin.svg" %}<div><b>{{ site.name }}</b>{% if lp.published %}<small>{{ lp.published | shortDate }}</small>{% endif %}</div></div>
-        <p class="ltext">{{ lp.description }}</p>
-        {% if lp.image %}<img class="limg" src="{{ lp.image }}" alt="" width="64" height="64" loading="lazy">{% endif %}
+        <div class="lbody">{% if lp.image %}<img class="limg" src="{{ lp.image }}" alt="" width="72" height="72" loading="lazy">{% endif %}<p class="ltext">{{ lp.description }}</p></div>
       </a>
-      <a class="follow" href="https://www.linkedin.com/in/avishai-green-b92696a7/">Avishai Green on LinkedIn →</a>
+      <div class="links"><a href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">Read post →</a><a href="https://www.linkedin.com/in/avishai-green-b92696a7/">Avishai Green on LinkedIn →</a></div>
       {% else %}
       <a class="follow" href="{{ home.latest_linkedin }}">Avishai Green on LinkedIn →</a>
       {% endif %}
