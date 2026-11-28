@@ -5,12 +5,12 @@ nav: about
 photo: true
 permalink: /about/
 ---
-I’m Avishai. I’m a Political Science doctoral candidate at the Hebrew University of Jerusalem. [[Outdated? You are now at Dartmouth]]
+I’m Avishai. I’m a Neukom Postdoctoral Fellow at Dartmouth College, in the Department of Government & the Program in Quantitative Social Sciences. 
 
-I’m a doctoral researcher in the ERC-funded project *“How Varieties of Nationalism Shape our Polarized Politics”*, led by Prof. Noam Gidron. [[Outdated?]]
+I am currently working with professor Brendan Nyhan on a study of 2020 election misinformation on Facebook.  
+
+Priot to my role at Dartmouth, I studied trends in conservative thought through an examination of CPAC speeches, as a researcher in the ERC-funded project *“How Varieties of Nationalism Shape our Polarized Politics”*, led by Prof. Noam Gidron. 
 
 Before, I was a doctoral researcher in the ERC-funded project *[DigitalValues – The Construction of Values in Digital Spheres,](https://digitalvalues.huji.ac.il/)* led by Prof. Limor Shifman.
 
-Next year, I will begin a postdoctoral research fellowship at Dartmouth. [[Outdated: the fellowship has started]]
-
-My research focuses on values in political communication, particularly truthfulness, sincerity, and authenticity. Methodologically, I employ Natural Language Processing (NLP) text-analysis as well as qualitative methods in studying both regular user’s social media posts and politician’s speeches [[users’ / politicians’?]].
+I am interested in political epistemology, post-truth, misinformation, and populism. My research focuses on values in political communication, particularly truthfulness, sincerity, and authenticity. Methodologically, I employ Natural Language Processing (NLP) text-analysis as well as qualitative methods in studying both regular users’ social media posts and politicians’ speeches. 
