@@ -6,6 +6,6 @@ permalink: /contact/
 ---
 <div class="contact">
   {% for c in site.contact %}
-  <a href="{{ c.url }}{% if c.url == 'mailto:' %}{{ site.email }}{% endif %}"><span style="color:{{ c.color }}">{% include "icons/" + c.icon + ".svg" %}</span><b>{{ c.label }}</b>{% if c.detail %}<span class="detail">{{ c.detail }}</span>{% endif %}</a>
+  <a href="{{ c.url }}{% if c.url == 'mailto:' %}{{ site.email }}{% endif %}"><span style="color:{{ c.color }}">{% if c.icon %}{% include "icons/" + c.icon + ".svg" ignore missing %}{% endif %}</span><b>{{ c.label }}</b>{% if c.detail %}<span class="detail">{{ c.detail }}</span>{% endif %}</a>
   {% endfor %}
 </div>
