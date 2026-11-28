@@ -56,3 +56,28 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.match(html, /Avishai Green on LinkedIn →/);
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:7525954532305010688\/"/);
 });
+
+test("about: original text with review marks, photo", () => {
+  const html = read("about/index.html");
+  assert.match(html, /<h1>About<\/h1>/);
+  assert.match(html, /Next year, I will begin a postdoctoral research fellowship at Dartmouth/);
+  assert.match(html, /<mark class="review"/);
+  assert.match(html, /\/assets\/img\/avishai\.png/);
+  assert.doesNotMatch(html, /Welcome!/);
+});
+
+test("projects: three sections, spelling fixed, links kept", () => {
+  const html = read("projects/index.html");
+  for (const h of ["Populism &amp; Truthfulness", "“Values” in Social Media", "Hypocrisy Accusations"]) assert.ok(html.includes(h), h);
+  for (const bad of ["empiricaly", "Maching", "multinigual", "paltfrom", "ubiqitous", "colloboration", "Trilllò", "ther term"]) assert.ok(!html.includes(bad), bad);
+  assert.match(html, /papers\.ssrn\.com\/sol3\/papers\.cfm\?abstract_id=3382161/);
+  assert.match(html, /arxiv\.org\/abs\/2409\.16807/);
+});
+
+test("contact: seven cards with colored icons", () => {
+  const html = read("contact/index.html");
+  assert.equal((html.match(/<svg class="ico"/g) || []).length, 7);
+  assert.match(html, /style="color:#A6CE39"/);
+  assert.match(html, /0000-0003-1493-5088/);
+  assert.match(html, /href="mailto:/);
+});
