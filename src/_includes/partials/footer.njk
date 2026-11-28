@@ -1,0 +1,4 @@
+<footer class="site-footer"><div class="inner">
+  <span>{{ site.name }}</span>
+  <span>{% for l in site.links %}<a href="{{ l.url }}{% if l.url == 'mailto:' %}{{ site.email }}{% endif %}">{{ l.label }}</a>{% endfor %}</span>
+</div></footer>

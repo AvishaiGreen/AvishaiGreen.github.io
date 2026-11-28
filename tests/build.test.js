@@ -30,3 +30,15 @@ test("data files are consistent", () => {
   assert.equal(site.contact.length, 7);
   assert.ok(site.bio.includes("Quantitative"));
 });
+
+test("layout has header menu, CV link, footer and assets", () => {
+  const html = read("index.html");
+  for (const label of ["About", "Projects", "Publications", "CV", "Updates", "Contact"]) {
+    assert.match(html, new RegExp(`>${label}</a>`));
+  }
+  assert.match(html, /href="\/cv\/avishai-green-cv\.pdf"/);
+  assert.match(html, /<footer/);
+  assert.match(html, /\/assets\/css\/site\.css/);
+  assert.match(html, /\/assets\/js\/site\.js/);
+  assert.doesNotMatch(html, /goatcounter/);
+});
