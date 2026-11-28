@@ -15,6 +15,7 @@ export function linkCards(html, previews) {
   return html.replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, (m, href, text) => {
     if (href !== text) return m;
     const url = decodeEntities(href);
+    if (!/^https?:\/\//.test(url)) return m;
     if (previews[url]) return card(url, previews[url]);
     const host = new URL(url).hostname.replace(/^www\./, "");
     return `<p><a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener">↗ ${esc(host)}</a></p>`;

@@ -31,4 +31,10 @@ test("handles &amp; in hrefs", () => {
   const html = `<p><a href="https://a.com/?x=1&amp;y=2">https://a.com/?x=1&amp;y=2</a></p>`;
   const out = linkCards(html, { [W]: { title: "A", description: "", image: "", published: "", host: "a.com" } });
   assert.match(out, /class="embed"/);
+  assert.match(out, /href="https:\/\/a\.com\/\?x=1&amp;y=2"/);
+});
+
+test("leaves relative bare links unchanged", () => {
+  const html = `<p><a href="/about">/about</a></p>`;
+  assert.equal(linkCards(html, {}), html);
 });
