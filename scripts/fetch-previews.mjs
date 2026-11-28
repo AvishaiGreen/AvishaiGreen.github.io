@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { parseOg } from "../src/_lib/og.js";
+import { bareUrl } from "../src/_lib/bareurl.js";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
 const OUT = "src/_data/previews.json";
@@ -8,8 +9,8 @@ function collectUrls() {
   const urls = new Set();
   for (const f of readdirSync("src/updates").filter((f) => f.endsWith(".md"))) {
     for (const line of readFileSync(`src/updates/${f}`, "utf8").split(/\r?\n/)) {
-      const t = line.trim();
-      if (/^https?:\/\/\S+$/.test(t)) urls.add(t);
+      const u = bareUrl(line);
+      if (u) urls.add(u);
     }
   }
   const home = JSON.parse(readFileSync("src/_data/home.json", "utf8"));
