@@ -13,11 +13,11 @@ test("autolink <url>", () => {
 
 test("[url](url) with text equal to href, ignoring backslash escapes", () => {
   assert.equal(bareUrl("[https://example.com/a](https://example.com/a)"), "https://example.com/a");
-  assert.equal(bareUrl("[https://example.com/a\_b](https://example.com/a_b)"), "https://example.com/a_b");
+  assert.equal(bareUrl("[https://example.com/a\\_b](https://example.com/a_b)"), "https://example.com/a_b");
 });
 
 test("backslash-escaped plain URL", () => {
-  assert.equal(bareUrl("https://example.com/a\_b"), "https://example.com/a_b");
+  assert.equal(bareUrl("https://example.com/a\\_b"), "https://example.com/a_b");
 });
 
 test("[text](url) with different text is not bare", () => {

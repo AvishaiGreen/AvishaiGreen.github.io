@@ -31,6 +31,7 @@ test("every path in .pages.yml exists", () => {
 test("home update list is the first three archive entries, in order", () => {
   const arch = [...read("updates/index.html").matchAll(/<h2><a href="([^"]+)">/g)].map((m) => m[1]);
   const home = [...read("index.html").matchAll(/<a class="item" href="([^"]+)">/g)].map((m) => m[1]);
+  assert.ok(arch.length > 0, "archive lists no updates");
   assert.deepEqual(home, arch.slice(0, 3));
 });
 

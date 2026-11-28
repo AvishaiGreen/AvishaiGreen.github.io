@@ -17,3 +17,20 @@ test("sign-in walls are blocked", () => {
   assert.equal(isBlockedRedirect(req, "https://www.linkedin.com/signup"), true);
   assert.equal(isBlockedRedirect(req, "https://www.linkedin.com/checkpoint/challenge"), true);
 });
+
+test("apex and www are the same host", () => {
+  assert.equal(isBlockedRedirect("https://example.com/a", "https://www.example.com/a"), false);
+  assert.equal(isBlockedRedirect("https://www.example.com/a", "https://example.com/a"), false);
+});
+
+test("a login-like path is fine when it was the requested path", () => {
+  const u = "https://example.com/blog/login-best-practices";
+  assert.equal(isBlockedRedirect(u, u), false);
+});
+
+test("a LinkedIn feed URL redirected to authwall is blocked", () => {
+  assert.equal(
+    isBlockedRedirect("https://www.linkedin.com/feed/update/urn:li:activity:1/", "https://www.linkedin.com/authwall?sessionRedirect=x"),
+    true
+  );
+});

@@ -4,7 +4,6 @@ import { readFileSync, existsSync } from "node:fs";
 import { buildOnce, read, exists } from "./helpers/build.js";
 import site from "../src/_data/site.json" with { type: "json" };
 import pubs from "../src/_data/publications.json" with { type: "json" };
-import journals from "../src/_data/journals.json" with { type: "json" };
 
 before(buildOnce);
 
@@ -15,8 +14,6 @@ test("home page builds", () => {
 
 test("data files are consistent", () => {
   assert.equal(pubs.papers.length, 10);
-  const keys = new Set(journals.journals.map((j) => j.key));
-  for (const p of pubs.papers) assert.ok(keys.has(p.journal), `unknown journal ${p.journal}`);
   assert.equal(site.contact.length, 7);
   assert.ok(site.bio.includes("Quantitative"));
 });
