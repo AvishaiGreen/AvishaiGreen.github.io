@@ -118,3 +118,14 @@ test("updates: archive, single pages, link cards, home list", () => {
     "/updates/participated-in-oxford-llms-workshop/",
   ]);
 });
+
+test("Pages CMS config references existing paths and fields", () => {
+  const cfg = readFileSync(new URL("../.pages.yml", import.meta.url), "utf8");
+  for (const p of ["src/updates", "src/_data/home.json", "src/_data/publications.json", "src/_data/journals.json", "src/_data/site.json", "src/_data/cv.json", "src/about.md", "src/projects.md", "src/uploads"]) {
+    assert.ok(cfg.includes(p), p);
+    assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), `missing ${p}`);
+  }
+  for (const f of ["streak_start", "watching", "latest_tweet", "latest_linkedin", "email", "goatcounter", "icon", "color", "permalink"]) {
+    assert.ok(cfg.includes(f), f);
+  }
+});

@@ -1,0 +1,31 @@
+# Editing your site
+
+Bookmark https://app.pagescms.org, sign in with GitHub, and pick this repository.
+
+## Add an update
+
+1. Click Updates, then Add an entry.
+2. Fill in Title and Date. Any past date works, and the update takes its place in the timeline by date.
+3. Write the text. Use the image button, or drag an image in, to add pictures.
+4. To show a preview card for an article, put the article's address on its own line.
+5. Click Save. The site updates about a minute later.
+
+## Change the homepage cards
+
+Homepage holds the crossword start date, Watching, the latest tweet link and the latest LinkedIn post link. For tweets and LinkedIn posts, paste the post's address. On LinkedIn, click the "..." menu, then "Copy link to post".
+
+## Publications
+
+Publications lists every paper. Journals sets each journal's cover once. A paper uses its journal's cover through its "Journal key" (ics, jcmc, nms, ijcs, cpss, joc, routledge or ssrn). For a new journal, add it under Journals first.
+
+## CV
+
+Open CV, upload the new PDF, and save.
+
+## Review marks
+
+Add `?review` to the end of a page's address (for example `/about/?review`) to see the marked passages in yellow, each with a note. To fix one, edit the text in the editor and remove the mark.
+
+## Visitor stats
+
+Your GoatCounter dashboard is at https://YOUR-CODE.goatcounter.com, where YOUR-CODE is the code you chose when you signed up.

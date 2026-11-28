@@ -1,0 +1,124 @@
+media:
+  input: src/uploads
+  output: /uploads
+
+content:
+  - name: updates
+    label: Updates
+    type: collection
+    path: src/updates
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [ title, date ]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: image, label: Cover image (optional), type: image }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: home
+    label: Homepage
+    type: file
+    path: src/_data/home.json
+    format: json
+    fields:
+      - { name: streak_start, label: Crossword streak start date, type: date }
+      - { name: watching, label: Watching, type: string }
+      - { name: latest_tweet, label: Latest tweet link, type: string }
+      - { name: latest_linkedin, label: Latest LinkedIn post link, type: string }
+
+  - name: publications
+    label: Publications
+    type: file
+    path: src/_data/publications.json
+    format: json
+    fields:
+      - name: papers
+        label: Papers
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: number }
+          - { name: title, label: Title, type: string }
+          - { name: authors, label: Authors, type: text }
+          - { name: journal, label: Journal key (see Journals), type: string }
+          - { name: venue, label: Venue details, type: string }
+          - { name: link, label: Link address, type: string }
+          - { name: download, label: Download address, type: string }
+
+  - name: journals
+    label: Journals
+    type: file
+    path: src/_data/journals.json
+    format: json
+    fields:
+      - name: journals
+        label: Journals
+        type: object
+        list: true
+        fields:
+          - { name: key, label: Key, type: string }
+          - { name: name, label: Name, type: string }
+          - { name: cover, label: Cover, type: image }
+
+  - name: about
+    label: About page
+    type: file
+    path: src/about.md
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: title, type: string, hidden: true }
+      - { name: nav, type: string, hidden: true }
+      - { name: photo, type: boolean, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: projects
+    label: Projects page
+    type: file
+    path: src/projects.md
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: title, type: string, hidden: true }
+      - { name: nav, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: site
+    label: Bio, links and contact
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: email, label: Email address, type: string }
+      - { name: bio, label: Homepage bio, type: text }
+      - { name: goatcounter, label: GoatCounter code, type: string }
+      - name: links
+        label: Links under the bio and in the footer
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: url, type: string }
+      - name: contact
+        label: Contact page cards
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: detail, type: string }
+          - { name: url, type: string }
+          - { name: icon, type: string, hidden: true }
+          - { name: color, type: string, hidden: true }
+
+  - name: cv
+    label: CV
+    type: file
+    path: src/_data/cv.json
+    format: json
+    fields:
+      - { name: file, label: CV PDF, type: file }
