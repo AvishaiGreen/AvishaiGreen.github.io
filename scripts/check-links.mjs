@@ -13,7 +13,8 @@ const files = [];
 
 const refs = new Map();
 for (const f of files) {
-  for (const m of readFileSync(f, "utf8").matchAll(/\s(?:href|src)="([^"#]+)/g)) {
+  const html = readFileSync(f, "utf8").replace(/<link[^>]+rel="preconnect"[^>]*>/g, "");
+  for (const m of html.matchAll(/\s(?:href|src)="([^"#]+)/g)) {
     const u = m[1].replace(/&amp;/g, "&");
     if (u.startsWith("mailto:") || u.startsWith("data:")) continue;
     if (!refs.has(u)) refs.set(u, f);
