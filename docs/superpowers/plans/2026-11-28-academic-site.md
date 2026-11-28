@@ -76,7 +76,7 @@ docs/
 - Create: `package.json`, `.gitignore`, `eleventy.config.js`, `src/_includes/layouts/base.njk` (temporary), `src/index.njk` (temporary), `tests/build.test.js`
 
 **Interfaces:**
-- Produces: `npm run build` → `_site/`; `npm test` → `node --test tests/`. `tests/build.test.js` builds the site once in `before()` and defines helpers `read(path)` and `exists(path)` (relative to `_site/`) that later tasks' appended tests use.
+- Produces: `npm run build` → `_site/`; `npm test` → `node --test "tests/*.test.js"`. `tests/build.test.js` builds the site once in `before()` and defines helpers `read(path)` and `exists(path)` (relative to `_site/`) that later tasks' appended tests use.
 
 - [ ] **Step 1: Initialize the repo and install Eleventy**
 
@@ -97,7 +97,7 @@ npm install --save-dev @11ty/eleventy@3.1.8
     "previews": "node scripts/fetch-previews.mjs",
     "build": "eleventy",
     "serve": "eleventy --serve",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.js\"",
     "check-links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
