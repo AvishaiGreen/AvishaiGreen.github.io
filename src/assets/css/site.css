@@ -107,10 +107,11 @@ img { max-width: 100%; }
 .contact a b { display: block; font-family: Fraunces, Georgia, serif; font-size: 19px; margin-bottom: 4px; }
 .contact a .detail { font-size: 13.5px; color: #6f6a5c; }
 
-/* review marks: invisible unless ?review */
-mark.review { background: none; color: inherit; }
-html.review mark.review { background: #fff1a8; outline: 1px solid #e3c94c; }
-html.review mark.review::after { content: " [" attr(title) "]"; font-size: .75em; color: #8a6d00; font-style: normal; }
+/* review notes: [[note]] in content; invisible unless ?review */
+.review-note { display: none; }
+html.review .review-note { display: inline; background: #fff1a8; outline: 1px solid #e3c94c; color: #8a6d00; font-size: .75em; font-style: normal; margin-left: .3em; padding: 0 .2em; }
+html.review .review-note::before { content: "["; }
+html.review .review-note::after { content: "]"; }
 
 /* phones */
 @media (max-width: 760px) {

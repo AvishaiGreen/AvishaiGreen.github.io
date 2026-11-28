@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { linkCards } from "./src/_lib/linkcards.js";
+import { reviewNotes } from "./src/_lib/reviewnotes.js";
 import { boldName, groupByYear, findJournal } from "./src/_lib/pubs.js";
 import { readableDate, shortDate } from "./src/_lib/dates.js";
 
@@ -16,6 +17,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addTransform("linkcards", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     return linkCards(content, previews);
+  });
+
+  eleventyConfig.addTransform("reviewnotes", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return reviewNotes(content);
   });
 
   eleventyConfig.addFilter("boldName", boldName);

@@ -44,11 +44,11 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:7525954532305010688\/"/);
 });
 
-test("about: original text with review marks, photo", () => {
+test("about: original text with review notes, photo", () => {
   const html = read("about/index.html");
   assert.match(html, /<h1>About<\/h1>/);
   assert.match(html, /Next year, I will begin a postdoctoral research fellowship at Dartmouth/);
-  assert.match(html, /<mark class="review"/);
+  assert.match(html, /class="review-note"/);
   assert.match(html, /\/assets\/img\/avishai\.png/);
   assert.doesNotMatch(html, /Welcome!/);
 });
@@ -115,4 +115,11 @@ test("Pages CMS config references existing paths and fields", () => {
   for (const f of ["streak_start", "watching", "latest_tweet", "latest_linkedin", "email", "goatcounter", "icon", "color", "permalink"]) {
     assert.ok(cfg.includes(f), f);
   }
+});
+
+test("no [[ review note brackets reach visitors", () => {
+  for (const f of ["about/index.html", "projects/index.html", "publications/index.html", "updates/index.html"]) {
+    assert.doesNotMatch(read(f), /\[\[/, f);
+  }
+  assert.ok(exists("updates/spoke-to-the-dartmouth-about-israeli-election/index.html") ? !/\[\[/.test(read("updates/spoke-to-the-dartmouth-about-israeli-election/index.html")) : true);
 });

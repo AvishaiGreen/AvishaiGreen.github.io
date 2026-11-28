@@ -22,9 +22,9 @@ Publications lists every paper. Journals sets each journal's cover once. A paper
 
 Open CV, upload the new PDF, and save.
 
-## Review marks
+## Review notes
 
-Add `?review` to the end of a page's address (for example `/about/?review`) to see the marked passages in yellow, each with a note. To fix one, edit the text in the editor and remove the mark.
+A note about a passage shows up in the editor as text in double square brackets right after it, like [[Outdated?]]. Visitors never see these notes. When you fix the passage, delete the note along with it. Add `?review` to the end of a page's address (for example `/about/?review`) to see the remaining notes highlighted in yellow.
 
 ## Visitor stats
 
