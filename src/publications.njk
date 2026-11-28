@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Publications
+nav: publications
+permalink: /publications/
+---
+<div class="tband"><div class="inner"><h1>Publications</h1></div></div>
+<div class="body"><div class="pubs">
+  <p class="note">*Indicates both authors contributed equally</p>
+  {% for group in publications.papers | groupByYear %}
+  <div class="year"><h2>{{ group.year }}</h2><div>
+    {% for p in group.items %}
+    {% set j = p.journal | findJournal(journals.journals) %}
+    <div class="pub">
+      <img class="cov" src="{{ j.cover }}" alt="{{ j.name }}" loading="lazy">
+      <div>
+        <div class="ttl">{{ p.title }}</div>
+        <div class="auth">{{ p.authors | boldName | safe }}</div>
+        <div class="ven">{{ p.venue | safe }}</div>
+        <div class="btns">
+          {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">Link</a>{% endif %}
+          {% if p.download %}<a class="fill" href="{{ p.download }}" target="_blank" rel="noopener">Download</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div></div>
+  {% endfor %}
+</div></div>

@@ -81,3 +81,16 @@ test("contact: seven cards with colored icons", () => {
   assert.match(html, /0000-0003-1493-5088/);
   assert.match(html, /href="mailto:/);
 });
+
+test("publications: 10 entries by year, shared journal covers, bold name", () => {
+  const html = read("publications/index.html");
+  assert.equal((html.match(/class="pub"/g) || []).length, 10);
+  const years = [...html.matchAll(/<h2>(\d{4})<\/h2>/g)].map((m) => m[1]);
+  assert.deepEqual(years, ["2026", "2025", "2024", "2023", "2022", "2019"]);
+  assert.equal((html.match(/src="\/assets\/img\/covers\/jcmc\.jpeg"/g) || []).length, 2);
+  assert.equal((html.match(/src="\/assets\/img\/covers\/ics\.jpg"/g) || []).length, 2);
+  assert.match(html, /<b>Green, Avishai<\/b>, Yuya Shibuya/);
+  assert.match(html, /\*Indicates both authors contributed equally/);
+  assert.equal((html.match(/Liking Without Borders/g) || []).length, 1);
+  assert.match(html, /journals\.sagepub\.com\/doi\/reader\/10\.1177\/14614448241307035/);
+});
