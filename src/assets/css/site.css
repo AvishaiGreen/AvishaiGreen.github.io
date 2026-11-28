@@ -42,7 +42,7 @@ img { max-width: 100%; }
 .lower { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; padding: 44px 40px 64px; }
 .lower h2 { font-family: Fraunces, Georgia, serif; font-size: 26px; margin: 0 0 10px; font-weight: 600; }
 .news a.item { font-size: 17px; padding: 12px 0; border-bottom: 1px dashed #cfcabb; display: flex; gap: 18px; }
-.news a.item span { color: #8a826e; font-size: 14.5px; min-width: 100px; }
+.news a.item span { color: #6f6a5c; font-size: 14.5px; min-width: 100px; }
 .news .more { display: inline-block; margin-top: 14px; font-size: 15px; color: #18392b; font-weight: 600; }
 .card { background: #fff; border-radius: 6px; padding: 18px 20px; margin-bottom: 14px; }
 .card .lbl { display: block; font-size: 13px; color: #666; margin-bottom: 8px; }
@@ -88,13 +88,13 @@ img { max-width: 100%; }
 .feed { max-width: 760px; }
 .post { padding: 26px 0; border-top: 1px solid #ddd8ca; }
 .post:first-child { border-top: 0; padding-top: 0; }
-.post .date { font-size: 14px; color: #8a826e; margin-bottom: 4px; }
+.post .date { font-size: 14px; color: #6f6a5c; margin-bottom: 4px; }
 .post h2 { font-family: Fraunces, Georgia, serif; font-size: 25px; font-weight: 600; margin: 0 0 10px; }
 .post .prose { font-size: 17px; }
 .prose a.embed, a.embed { display: grid; grid-template-columns: 220px 1fr; background: #fff; border: 1px solid #ddd8ca; border-radius: 8px; overflow: hidden; margin: 6px 0 1em; }
 .embed img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; display: block; margin: 0; border-radius: 0; }
 .embed .em-body { padding: 16px 18px; display: block; }
-.embed .em-src { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: #8a826e; margin-bottom: 6px; }
+.embed .em-src { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: #6f6a5c; margin-bottom: 6px; }
 .embed .em-ttl { display: block; font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3; color: #1d1d1b; margin-bottom: 6px; }
 .embed .em-desc { display: block; font-size: 15px; line-height: 1.5; color: #555; }
 .prose a.linkbtn, a.linkbtn { display: inline-flex; font-size: 14.5px; background: #fff; border: 1px solid #ddd8ca; border-radius: 6px; padding: 8px 12px; color: #18392b; }
