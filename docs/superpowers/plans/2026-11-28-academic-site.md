@@ -683,7 +683,7 @@ git commit -m "feat: publication and date helpers"
 **Interfaces:**
 - Produces these exact paths for later tasks:
   - `/assets/img/avishai.png`
-  - `/assets/img/covers/{ics.jpg, jcmc.jpeg, nms.webp, ijcs.webp, cpss.png, joc.jpeg, routledge.webp, ssrn.jpeg}`
+  - `/assets/img/covers/{ics.jpg, jcmc.jpeg, nms.png, ijcs.png, cpss.png, joc.jpeg, routledge.jpg, ssrn.jpeg}`
   - `/assets/papers/ssrn-3382161.pdf`, `/cv/avishai-green-cv.pdf`
   - `/uploads/2026/05/neukom.png`, `/uploads/2025/10/oxford-1.jpg`, `/uploads/2025/10/oxford-2.png`, `/uploads/2025/10/ecpr.png`, `/uploads/2025/08/llms-logo.jpg`
   - `src/_includes/icons/{mail,orcid,scholar,academia,linkedin,twitter,bluesky}.svg`, each one `<svg class="ico" … fill="currentColor">` with its license comment.
@@ -696,11 +696,11 @@ mkdir -p src/assets/img/covers src/assets/papers src/cv src/uploads/2026/05 src/
 curl -sfL -o src/assets/img/avishai.png "$W/2025/08/avishai-blues-shirt-profile-copy-4.png?w=800"
 curl -sfL -o src/assets/img/covers/ics.jpg "$W/2025/10/ics.jpg?w=300"
 curl -sfL -o src/assets/img/covers/jcmc.jpeg "$W/2025/08/m_jcmc_28_5cover.jpeg?w=300"
-curl -sfL -o src/assets/img/covers/nms.webp "$W/2025/08/nmsa_27_8.webp?w=300"
-curl -sfL -o src/assets/img/covers/ijcs.webp "$W/2025/08/icsa_28_4.webp?w=300"
+curl -sfL -o src/assets/img/covers/nms.png "$W/2025/08/nmsa_27_8.webp?w=300"
+curl -sfL -o src/assets/img/covers/ijcs.png "$W/2025/08/icsa_28_4.webp?w=300"
 curl -sfL -o src/assets/img/covers/cpss.png "$W/2025/08/cpss.png?w=300"
 curl -sfL -o src/assets/img/covers/joc.jpeg "$W/2025/08/m_jnlcom_75_4cover.jpeg?w=300"
-curl -sfL -o src/assets/img/covers/routledge.webp "$W/2025/08/9781003267911.webp?w=300"
+curl -sfL -o src/assets/img/covers/routledge.jpg "$W/2025/08/9781003267911.webp?w=300"
 curl -sfL -o src/assets/img/covers/ssrn.jpeg "$W/2025/11/download-1.jpeg?w=300"
 curl -sfL -o src/assets/papers/ssrn-3382161.pdf "$W/2025/11/ssrn-3382161.pdf"
 curl -sfL -o src/cv/avishai-green-cv.pdf "$W/2026/10/avishai-green-academic-cv_octoberr_26_2-2.pdf"
@@ -813,11 +813,11 @@ git commit -m "chore: copy photo, covers, PDFs, post images and brand icons"
   "journals": [
     { "key": "ics", "name": "Information, Communication & Society", "cover": "/assets/img/covers/ics.jpg" },
     { "key": "jcmc", "name": "Journal of Computer-Mediated Communication", "cover": "/assets/img/covers/jcmc.jpeg" },
-    { "key": "nms", "name": "New Media & Society", "cover": "/assets/img/covers/nms.webp" },
-    { "key": "ijcs", "name": "International Journal of Cultural Studies", "cover": "/assets/img/covers/ijcs.webp" },
+    { "key": "nms", "name": "New Media & Society", "cover": "/assets/img/covers/nms.png" },
+    { "key": "ijcs", "name": "International Journal of Cultural Studies", "cover": "/assets/img/covers/ijcs.png" },
     { "key": "cpss", "name": "Workshop on Computational Linguistics for the Political and Social Sciences", "cover": "/assets/img/covers/cpss.png" },
     { "key": "joc", "name": "Journal of Communication", "cover": "/assets/img/covers/joc.jpeg" },
-    { "key": "routledge", "name": "The Elections in Israel, 2019–2021 (Routledge)", "cover": "/assets/img/covers/routledge.webp" },
+    { "key": "routledge", "name": "The Elections in Israel, 2019–2021 (Routledge)", "cover": "/assets/img/covers/routledge.jpg" },
     { "key": "ssrn", "name": "SSRN", "cover": "/assets/img/covers/ssrn.jpeg" }
   ]
 }
