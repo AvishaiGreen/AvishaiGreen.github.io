@@ -1,5 +1,73 @@
 ---
 layout: layouts/base.njk
 permalink: /
+nav: home
 ---
-<h1>Welcome!</h1>
+<div class="band"><div class="inner">
+  <div>
+    <h1>Welcome!</h1>
+    <p>{{ site.bio }}</p>
+    <div class="links">{% for l in site.links %}<a href="{{ l.url }}{% if l.url == 'mailto:' %}{{ site.email }}{% endif %}">{{ l.label }}</a>{% endfor %}</div>
+  </div>
+  <img class="photo" src="/assets/img/avishai.png" alt="Avishai Green">
+</div></div>
+
+<div class="lower">
+  <div class="news">
+    <h2>Updates</h2>
+    {% for post in (collections.updates or []) | newestFirst | head(3) %}
+    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span>{{ post.data.title }}</a>
+    {% endfor %}
+    <a class="more" href="/updates/">All updates →</a>
+  </div>
+
+  <div>
+    <div class="card xw">
+      <div class="grid9"><i></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i></i></div>
+      <div><span class="lbl">NYT Crossword Streak</span><b data-streak-start="{{ home.streak_start }}"></b> days</div>
+    </div>
+
+    <div class="card reading" hidden>
+      <span class="lbl">📚 Reading:</span>
+      <a class="book" id="book" target="_blank" rel="noopener">
+        <img id="book-cover" alt="">
+        <div><div class="t" id="book-title"></div><div class="au" id="book-author"></div></div>
+      </a>
+    </div>
+
+    {% if home.watching %}
+    <div class="card"><span class="lbl">📺 Watching:</span><div>{{ home.watching }}</div></div>
+    {% endif %}
+
+    {% if home.latest_tweet %}
+    <div class="card x">
+      <span class="lbl">On X</span>
+      <blockquote class="twitter-tweet" data-conversation="none" data-dnt="true" data-width="300"><a href="{{ home.latest_tweet | tweetUrl }}">View on X</a></blockquote>
+      <a class="follow" href="https://x.com/AvishaiGreen">@avishaigreen on X →</a>
+    </div>
+    {% endif %}
+
+    {% if home.latest_linkedin %}
+    {% set lp = previews[home.latest_linkedin] %}
+    <div class="card lin">
+      <span class="lbl">On LinkedIn</span>
+      {% if lp %}
+      <a class="lpost" href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">
+        <div class="lhead">{% include "icons/linkedin.svg" %}<div><b>{{ site.name }}</b>{% if lp.published %}<small>{{ lp.published | shortDate }}</small>{% endif %}</div></div>
+        <p class="ltext">{{ lp.description }}</p>
+        {% if lp.image %}<img class="limg" src="{{ lp.image }}" alt="" loading="lazy">{% endif %}
+      </a>
+      <a class="follow" href="https://www.linkedin.com/in/avishai-green-b92696a7/">Avishai Green on LinkedIn →</a>
+      {% else %}
+      <a class="follow" href="{{ home.latest_linkedin }}">Avishai Green on LinkedIn →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div id="gr_custom_widget_1"></div>
+<script src="/assets/js/goodreads.js"></script>
+<script src="https://www.goodreads.com/review/custom_widget/151519050.currently-reading?cover_position=left&cover_size=small&num_books=1&order=d&shelf=currently-reading&show_author=1&show_cover=1&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_added&widget_bg_transparent=1&widget_id=1" onload="renderGoodreads()"></script>
+<script type="module" src="/assets/js/streak.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>

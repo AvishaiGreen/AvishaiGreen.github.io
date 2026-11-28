@@ -42,3 +42,17 @@ test("layout has header menu, CV link, footer and assets", () => {
   assert.match(html, /\/assets\/js\/site\.js/);
   assert.doesNotMatch(html, /goatcounter/);
 });
+
+test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
+  const html = read("index.html");
+  assert.match(html, /<h1>Welcome!<\/h1>/);
+  assert.match(html, /Quantitative Social Sciences/);
+  assert.match(html, /data-streak-start="2023-10-08"/);
+  assert.match(html, /src="\/assets\/js\/streak\.js"/);
+  assert.match(html, /review\/custom_widget\/151519050\.currently-reading/);
+  assert.match(html, /Slow Horses/);
+  assert.match(html, /<blockquote class="twitter-tweet"[^>]*><a href="https:\/\/twitter\.com\/AvishaiGreen\/status\/2125973627141001631">View on X<\/a>/);
+  assert.match(html, /@avishaigreen on X →/);
+  assert.match(html, /Avishai Green on LinkedIn →/);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:7525954532305010688\/"/);
+});
