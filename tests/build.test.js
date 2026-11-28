@@ -21,13 +21,12 @@ test("data files are consistent", () => {
 
 test("layout has header menu, CV link, footer and assets", () => {
   const html = read("index.html");
-  for (const label of ["About", "Projects", "Publications", "CV", "Updates", "Contact"]) {
-    assert.match(html, new RegExp(`>${label}</a>`));
-  }
+  const menu = [...html.match(/<nav id="nav">[\s\S]*?<\/nav>/)[0].matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
+  assert.deepEqual(menu, ["About", "Projects", "Publications", "Teaching", "CV", "Updates", "Contact"]);
   assert.match(html, /href="\/cv\/avishai-green-cv\.pdf"/);
   assert.match(html, /<footer/);
-  assert.match(html, /\/assets\/css\/site\.css/);
-  assert.match(html, /\/assets\/js\/site\.js/);
+  assert.match(html, /href="\/assets\/css\/site\.css\?v=[a-z0-9]+"/);
+  assert.match(html, /src="\/assets\/js\/site\.js\?v=[a-z0-9]+"/);
   assert.match(html, /data-goatcounter="https:\/\/avishaigreen\.goatcounter\.com\/count"/);
 });
 
@@ -36,7 +35,7 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.match(html, /<h1>Welcome!<\/h1>/);
   assert.match(html, /Quantitative Social Sciences/);
   assert.ok(html.includes(`data-streak-start="${home.streak_start}"`));
-  assert.match(html, /src="\/assets\/js\/streak\.js"/);
+  assert.match(html, /src="\/assets\/js\/streak\.js\?v=[a-z0-9]+"/);
   assert.match(html, /review\/custom_widget\/151519050\.currently-reading/);
   assert.ok(html.includes(home.watching.trim()), "watching");
   const tweetId = home.latest_tweet.match(/status\/(\d+)/)[1];
@@ -50,7 +49,7 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
 test("home: an update with a cover image shows a thumbnail, others don't", () => {
   const items = read("index.html").match(/<a class="item"[\s\S]*?<\/a>/g);
   const cpac = items.find((i) => i.includes("Presented CPAC"));
-  assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" loading="lazy">/);
+  assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" width="64" height="64" loading="lazy">/);
   const dartmouth = items.find((i) => i.includes("Spoke to The Dartmouth"));
   assert.doesNotMatch(dartmouth, /<img/);
 });
@@ -61,6 +60,16 @@ test("about: owner's text, photo", () => {
   assert.match(html, /Neukom Postdoctoral Fellow at Dartmouth College/);
   assert.match(html, /\/assets\/img\/avishai\.png/);
   assert.doesNotMatch(html, /Welcome!/);
+});
+
+test("teaching: own page, marked current in the menu, editable in Pages CMS", () => {
+  const html = read("teaching/index.html");
+  assert.match(html, /<h1>Teaching<\/h1>/);
+  assert.match(html, /<a href="\/teaching\/" class="cur" aria-current="page">Teaching<\/a>/);
+  assert.match(html, /Lies, Hypocrisy, and Bullshit: \(dis\)honesty in democratic discourse/);
+  assert.match(html, /Dartmouth College, Spring 2027, Government and QSS/);
+  assert.match(html, /Syllabus upcoming/);
+  assert.ok(readFileSync(new URL("../.pages.yml", import.meta.url), "utf8").includes("path: src/teaching.md"));
 });
 
 test("projects: three sections, spelling fixed, links kept", () => {

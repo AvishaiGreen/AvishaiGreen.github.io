@@ -87,6 +87,17 @@ content:
       - { name: permalink, type: string, hidden: true }
       - { name: body, label: Text, type: rich-text }
 
+  - name: teaching
+    label: Teaching page
+    type: file
+    path: src/teaching.md
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: title, type: string, hidden: true }
+      - { name: nav, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: body, label: Text, type: rich-text }
+
   - name: site
     label: Bio, links and contact
     type: file

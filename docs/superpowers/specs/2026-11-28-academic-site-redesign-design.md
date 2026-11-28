@@ -34,7 +34,7 @@ The layout works on phones. There the homepage becomes a single column (band, th
 
 - A deep green (#18392b) title band with gold (#e9c46a) headings, a warm off-white (#f3f1ea) page background, and white cards.
 - Fraunces (a serif) for headings and Inter (a sans-serif) for body text.
-- The header has your name on the left and the menu on the right: About, Projects, Publications, CV, Updates, Contact. The current page is underlined, and CV opens the PDF.
+- The header has your name on the left and the menu on the right: About, Projects, Publications, Teaching, CV, Updates, Contact. The current page is underlined, and CV opens the PDF.
 - The footer has your name and links to Google Scholar, Mail, Twitter, LinkedIn and Bluesky.
 - Each inner page opens with a green band holding its title.
 
@@ -69,6 +69,10 @@ Covers belong to journals, not to papers. You enter a journal's cover once and e
 
 "Liking Without Borders?" appears once, under 2025, instead of twice. The "Broadcasting the Good Mom" Download button currently points to the New Media & Society file; the new site uses Taylor & Francis's PDF address for that paper (https://www.tandfonline.com/doi/pdf/10.1080/1369118X.2025.2581012), confirmed by the link check. Claude checks every Link and Download address during the build. The current New Media & Society "Download" points to a JCMC address; the new site uses https://journals.sagepub.com/doi/reader/10.1177/14614448241307035 instead (the address you supplied, without its tracking parameters).
 
+### Teaching
+
+A page for courses, edited in Pages CMS like About. It starts with your text: the course title, "Dartmouth College, Spring 2027, Government and QSS", and "Syllabus upcoming". (Added 2026-11-28.)
+
 ### Updates (archive)
 
 Every update, newest first, with its full text. Each title links to that update's own page.
@@ -101,7 +105,7 @@ You open the editor from one bookmarked link. It has these sections:
 | Homepage | Set the crossword start date, Watching, the latest tweet link, and the latest LinkedIn post link |
 | Publications | Add or edit papers: title, authors, year, venue, volume/issue/pages, Link address, Download address |
 | Journals | Set each journal's name and cover image |
-| Pages | Edit the About, Projects and Contact text |
+| Pages | Edit the About, Projects, Teaching and Contact text |
 | CV | Upload a new PDF. The CV menu link always points to the newest one |
 
 Changes go live about a minute after you save. Claude also writes a one-page how-to with screenshots and keeps it with the site's files.
