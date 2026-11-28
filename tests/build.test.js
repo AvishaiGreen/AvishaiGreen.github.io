@@ -94,3 +94,27 @@ test("publications: 10 entries by year, shared journal covers, bold name", () =>
   assert.equal((html.match(/Liking Without Borders/g) || []).length, 1);
   assert.match(html, /journals\.sagepub\.com\/doi\/reader\/10\.1177\/14614448241307035/);
 });
+
+test("updates: archive, single pages, link cards, home list", () => {
+  const arch = read("updates/index.html");
+  const titles = [...arch.matchAll(/<h2><a href="[^"]+">([^<]+)<\/a><\/h2>/g)].map((m) => m[1]);
+  assert.equal(titles.length, 7);
+  assert.equal(titles[0], "Spoke to The Dartmouth about Israeli election");
+  assert.equal(titles[6], "I have a website!");
+  assert.ok(!arch.includes("test only hompeage"));
+  for (const bad of ["heterogneous", "Netnayhu", "reserarch", "brililant"]) assert.ok(!arch.includes(bad), bad);
+
+  assert.ok(exists("updates/spoke-to-the-dartmouth-about-israeli-election/index.html"));
+  const single = read("updates/spoke-to-the-dartmouth-about-israeli-election/index.html");
+  assert.match(single, /← All updates/);
+  assert.match(single, /November 10, 2026/);
+  assert.match(single, /class="(embed|linkbtn)"/);
+
+  const home = read("index.html");
+  const homeItems = [...home.matchAll(/<a class="item" href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(homeItems, [
+    "/updates/spoke-to-the-dartmouth-about-israeli-election/",
+    "/updates/neukom-2026-fellow/",
+    "/updates/participated-in-oxford-llms-workshop/",
+  ]);
+});

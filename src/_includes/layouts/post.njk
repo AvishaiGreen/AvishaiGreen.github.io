@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+<div class="tband"><div class="inner">
+  <p class="sub">{{ page.date | readableDate }}</p>
+  <h1 style="font-size:40px">{{ title }}</h1>
+</div></div>
+<div class="body">
+  <a class="back" href="/updates/">← All updates</a>
+  <div class="prose">
+    {% if image %}<img src="{{ image }}" alt="">{% endif %}
+    {{ content | safe }}
+  </div>
+</div>
