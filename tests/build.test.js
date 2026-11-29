@@ -96,9 +96,11 @@ test("teaching: own page, marked current in the menu, editable in Pages CMS", ()
 test("projects: three sections, spelling fixed, links kept", () => {
   const html = read("projects/index.html");
   for (const h of ["Populism &amp; Truthfulness", "“Values” in Social Media", "Hypocrisy Accusations"]) assert.ok(html.includes(h), h);
-  for (const bad of ["empiricaly", "Maching", "multinigual", "paltfrom", "ubiqitous", "colloboration", "Trilllò", "ther term"]) assert.ok(!html.includes(bad), bad);
+  for (const bad of ["empiricaly", "Maching", "multinigual", "paltfrom", "ubiqitous", "colloboration", "Trilllò", "ther term", "avague", "relationshipsthrough"]) assert.ok(!html.includes(bad), bad);
   assert.match(html, /papers\.ssrn\.com\/sol3\/papers\.cfm\?abstract_id=3382161/);
   assert.match(html, /arxiv\.org\/abs\/2409\.16807/);
+  assert.ok(!html.replace(/<[^>]+>/g, "").includes("**"), "stray ** shown to visitors");
+  assert.match(html, /<em><a href="https:\/\/www\.tandfonline\.com\/doi\/epdf\/10\.1080\/1369118X\.2026\.2633222[^"]*">How to Do Things with a Keyword/);
 });
 
 test("contact: seven cards with colored icons", () => {
