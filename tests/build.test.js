@@ -31,6 +31,13 @@ test("layout has header menu, CV link, footer and assets", () => {
   assert.match(html, /data-goatcounter="https:\/\/avishaigreen\.goatcounter\.com\/count"/);
 });
 
+test("the header stays at the top of the screen when scrolling", () => {
+  const css = readFileSync(new URL("../src/assets/css/site.css", import.meta.url), "utf8");
+  const rule = css.match(/\.site-header \{[^}]*\}/)[0];
+  assert.match(rule, /position: sticky; top: 0;/);
+  assert.match(rule, /background: #f3f1ea;/);
+});
+
 test("home: band, streak, reading, watching", () => {
   const html = read("index.html");
   assert.match(html, /<h1>Welcome!<\/h1>/);

@@ -5,7 +5,7 @@ img { max-width: 100%; }
 .photo { object-fit: cover; object-position: center 20%; display: block; }
 
 /* header / footer */
-.site-header { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; gap: 16px; }
+.site-header { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; gap: 16px; position: sticky; top: 0; z-index: 10; background: #f3f1ea; box-shadow: 0 0 0 100vmax #f3f1ea; clip-path: inset(0 -100vmax); }
 .site-header .name { font-family: Fraunces, Georgia, serif; font-size: 23px; font-weight: 600; }
 .site-header nav a { font-size: 14.5px; margin-left: 20px; padding-bottom: 3px; }
 .site-header nav a.cur { border-bottom: 2px solid #18392b; font-weight: 600; }
