@@ -45,14 +45,12 @@ The layout works on phones. There the homepage becomes a single column (band, th
 The band holds "Welcome!", the homepage bio, your photo, and links to Google Scholar, Mail, Twitter, LinkedIn and Bluesky.
 
 Below it, the Updates column lists the 3 newest updates, one line each (date and title, plus a small square thumbnail when the update has a cover image), each linking to the full post, followed by "All updates →".
-The right column has five cards, top to bottom:
+The right column has three cards, top to bottom:
 
-- (Added 2026-11-28) The X and LinkedIn cards are capped in height: the tweet is cut at about 220px with a fade, LinkedIn's image is a small square beside the text, and each card ends with "Read post →" beside the profile link. Update thumbnails on the left are 96px squares.
+- (Changed 2026-11-29) The On X and On LinkedIn cards were removed. Neither platform offers a free automatic feed, and pasting each new post link by hand was too much upkeep. The band, the footer and Contact already link to both profiles. Update thumbnails on the left are 96px squares.
 - NYT Crossword Streak. It counts up by itself every day, calculated from a start date you keep in the editor. The start date is October 8, 2023 (confirmed). The count is the number of days since that date, which matches the current site's 1,082 days on September 24, 2026. If the streak breaks, you change the start date.
 - 📚 Reading. This loads live from Goodreads' official shelf widget (user 151519050, "currently-reading" shelf), restyled to show the cover, title and author, with a link to the book. Goodreads has dropped its RSS feeds and now puts shelf pages behind a sign-in, so the widget is the only supported route. If it fails to load, the card hides.
 - 📺 Watching. A text field in the editor.
-- On X. The latest tweet link you pasted into the editor, shown with X's own tweet embed, followed by "@avishaigreen on X →". If X refuses the embed, the card shows the tweet's link instead of an empty box. Claude tested X's automatic timeline and X refused it ("Rate limit exceeded"), so the site doesn't use it.
-- On LinkedIn. The latest LinkedIn post link you pasted into the editor, shown as a compact card the same size as the X one: LinkedIn logo, your name, the post date, the first four lines of the post, and its image, all linking to the post. Then "Avishai Green on LinkedIn →". LinkedIn's own embed needs about 500px of width, which is too big for this column, so the site builds the card itself from the post's public preview data (fetched before each build, like the link previews in section 5). If LinkedIn blocks that fetch from GitHub's servers, the card shows just the link; Claude checks this during the build.
 
 ### About
 
@@ -103,7 +101,7 @@ You open the editor from one bookmarked link. It has these sections:
 | Section | What you can do there |
 |---|---|
 | Updates | Add, edit or delete updates. Fields: title, date, image, text. Add images with a button or by dragging them in |
-| Homepage | Set the crossword start date, Watching, the latest tweet link, and the latest LinkedIn post link |
+| Homepage | Set the crossword start date and Watching |
 | Publications | Add or edit papers: title, authors, year, venue, volume/issue/pages, Link address, Download address |
 | Journals | Set each journal's name and cover image |
 | Pages | Edit the About, Projects, Teaching and Contact text |
@@ -151,7 +149,7 @@ These passages get a mark:
 - Every internal and external link opens a working page.
 - Home, a single update, Publications and Contact display correctly on a phone and on a desktop.
 - The crossword count matches the expected number for the day.
-- The Goodreads card, the tweet embed, the LinkedIn card and the link preview cards load, and each one's fallback works when it's blocked.
+- The Goodreads card and the link preview cards load, and each one's fallback works when it's blocked.
 - Claude creates a test update in Pages CMS, confirms it appears on the site, then deletes it.
 - Review marks appear with `?review` and stay hidden without it.
 

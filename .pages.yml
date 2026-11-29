@@ -27,8 +27,6 @@ content:
     fields:
       - { name: streak_start, label: Crossword streak start date, type: date }
       - { name: watching, label: Watching, type: string }
-      - { name: latest_tweet, label: Latest tweet link, type: string }
-      - { name: latest_linkedin, label: Latest LinkedIn post link, type: string }
 
   - name: publications
     label: Publications

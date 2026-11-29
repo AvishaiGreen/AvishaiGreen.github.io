@@ -12,7 +12,7 @@ Bookmark https://app.pagescms.org, sign in with GitHub, and pick this repository
 
 ## Change the homepage cards
 
-Homepage holds the crossword start date, Watching, the latest tweet link and the latest LinkedIn post link. For tweets and LinkedIn posts, paste the post's address. On LinkedIn, click the "..." menu, then "Copy link to post".
+Homepage holds the crossword start date and Watching.
 
 ## Publications
 

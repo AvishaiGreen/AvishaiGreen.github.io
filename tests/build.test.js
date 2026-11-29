@@ -30,7 +30,7 @@ test("layout has header menu, CV link, footer and assets", () => {
   assert.match(html, /data-goatcounter="https:\/\/avishaigreen\.goatcounter\.com\/count"/);
 });
 
-test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
+test("home: band, streak, reading, watching", () => {
   const html = read("index.html");
   assert.match(html, /<h1>Welcome!<\/h1>/);
   assert.match(html, /Quantitative Social Sciences/);
@@ -38,23 +38,14 @@ test("home: band, streak, reading, watching, X and LinkedIn cards", () => {
   assert.match(html, /src="\/assets\/js\/streak\.js\?v=[a-z0-9]+"/);
   assert.match(html, /review\/custom_widget\/151519050\.currently-reading/);
   assert.ok(html.includes(home.watching.trim()), "watching");
-  const tweetId = home.latest_tweet.match(/status\/(\d+)/)[1];
-  assert.match(html, /<blockquote class="twitter-tweet"/);
-  assert.ok(html.includes(`/status/${tweetId}">View on X</a>`), "tweet");
-  assert.match(html, /@avishaigreen on X →/);
-  assert.match(html, /Avishai Green on LinkedIn →/);
-  assert.ok(html.includes(`href="${home.latest_linkedin}"`), "linkedin");
 });
 
-test("home: X and LinkedIn posts are height-capped with a 'Read post' link", () => {
+test("home: no X or LinkedIn post cards", () => {
   const html = read("index.html");
-  const x = html.match(/<div class="card x">[\s\S]*?<\/div>\s*<\/div>/)[0];
-  assert.match(x, /<div class="clip">\s*<blockquote class="twitter-tweet"/);
-  const tweetId = home.latest_tweet.match(/status\/(\d+)/)[1];
-  assert.ok(x.includes(`/status/${tweetId}" target="_blank" rel="noopener">Read post →</a>`), "x read link");
-  const lin = html.match(/<div class="card lin">[\s\S]*?<div class="links">[\s\S]*?<\/div>/)[0];
-  assert.match(lin, /<div class="lbody"><img class="limg"[^>]*><p class="ltext">/);
-  assert.ok(lin.includes(`<a href="${home.latest_linkedin}" target="_blank" rel="noopener">Read post →</a>`), "linkedin read link");
+  assert.ok(!html.includes('class="card x"'), "x card");
+  assert.ok(!html.includes('class="card lin"'), "linkedin card");
+  assert.ok(!html.includes("platform.twitter.com/widgets.js"), "x embed script");
+  assert.ok(!("latest_tweet" in home) && !("latest_linkedin" in home), "home.json fields");
 });
 
 test("home: an update with a cover image shows a thumbnail, others don't", () => {
@@ -138,9 +129,10 @@ test("Pages CMS config references existing paths and fields", () => {
     assert.ok(cfg.includes(p), p);
     assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), `missing ${p}`);
   }
-  for (const f of ["streak_start", "watching", "latest_tweet", "latest_linkedin", "email", "goatcounter", "icon", "color", "permalink"]) {
+  for (const f of ["streak_start", "watching", "email", "goatcounter", "icon", "color", "permalink"]) {
     assert.ok(cfg.includes(f), f);
   }
+  for (const f of ["latest_tweet", "latest_linkedin"]) assert.ok(!cfg.includes(f), `${f} still in editor`);
 });
 
 test("no [[ review note brackets reach visitors", () => {

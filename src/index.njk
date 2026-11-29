@@ -38,32 +38,6 @@ nav: home
     {% if home.watching %}
     <div class="card"><span class="lbl">📺 Watching:</span><div>{{ home.watching }}</div></div>
     {% endif %}
-
-    {% if home.latest_tweet %}
-    <div class="card x">
-      <span class="lbl">On X</span>
-      <div class="clip">
-        <blockquote class="twitter-tweet" data-conversation="none" data-dnt="true" data-width="300"><a href="{{ home.latest_tweet | tweetUrl }}">View on X</a></blockquote>
-      </div>
-      <div class="links"><a href="{{ home.latest_tweet | tweetUrl }}" target="_blank" rel="noopener">Read post →</a><a href="https://x.com/AvishaiGreen">@avishaigreen on X →</a></div>
-    </div>
-    {% endif %}
-
-    {% if home.latest_linkedin %}
-    {% set lp = previews[home.latest_linkedin] %}
-    <div class="card lin">
-      <span class="lbl">On LinkedIn</span>
-      {% if lp %}
-      <a class="lpost" href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">
-        <div class="lhead">{% include "icons/linkedin.svg" %}<div><b>{{ site.name }}</b>{% if lp.published %}<small>{{ lp.published | shortDate }}</small>{% endif %}</div></div>
-        <div class="lbody">{% if lp.image %}<img class="limg" src="{{ lp.image }}" alt="" width="72" height="72" loading="lazy">{% endif %}<p class="ltext">{{ lp.description }}</p></div>
-      </a>
-      <div class="links"><a href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">Read post →</a><a href="https://www.linkedin.com/in/avishai-green-b92696a7/">Avishai Green on LinkedIn →</a></div>
-      {% else %}
-      <a class="follow" href="{{ home.latest_linkedin }}">Avishai Green on LinkedIn →</a>
-      {% endif %}
-    </div>
-    {% endif %}
   </div>
 </div>
 
@@ -71,4 +45,3 @@ nav: home
 <script src="/assets/js/goodreads.js?v={{ build.v }}"></script>
 <script src="https://www.goodreads.com/review/custom_widget/151519050.currently-reading?cover_position=left&cover_size=small&num_books=1&order=d&shelf=currently-reading&show_author=1&show_cover=1&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_added&widget_bg_transparent=1&widget_id=1" onload="renderGoodreads()"></script>
 <script type="module" src="/assets/js/streak.js?v={{ build.v }}"></script>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>

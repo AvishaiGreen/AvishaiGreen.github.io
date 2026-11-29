@@ -31,7 +31,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("shortDate", shortDate);
   eleventyConfig.addFilter("newestFirst", (arr) => [...arr].reverse());
   eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
-  eleventyConfig.addFilter("tweetUrl", (u) => (u || "").replace(/^https:\/\/(www\.)?x\.com\//, "https://twitter.com/"));
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
