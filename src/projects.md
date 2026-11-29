@@ -8,7 +8,7 @@ permalink: /projects/
 
 I’ve long been interested in two defining strands of the era we live in: post-truth politics, the rise of populism — and the connection between them.
 
-For my BA thesis, I authored “*[Speaking Bullshit to Power: Populism and the Rhetoric of Bullshit](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3382161)*“, a theoretical investigation into the possible connections between populist rhetoric and a lack concern with the Truth [[missing “of”?]].
+For my BA thesis, I authored “*[Speaking Bullshit to Power: Populism and the Rhetoric of Bullshit](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3382161)*“, a theoretical investigation into the possible connections between populist rhetoric and a lack of concern with the Truth.
 
 During my MA, I set out to examine these theory-driven hypotheses empirically. My Master’s thesis, “*Telling it Like it Isn’t: Populism and Truthfulness – Embracing Sincerity, Abandoning Accuracy?*”, was a Supervised Machine Learning (SML) study of rhetorical appeals to sincerity and accuracy in populist political speech.
 
@@ -16,11 +16,11 @@ During my PhD, I expanded the scope of this project into a working paper, now un
 
 ## “Values” in Social Media
 
-My PhD dissertation, ***What We Value When We Post About Values: The Construction of Political Values Through Social Media Discourse***, has been carried in conjunction with [[“carried out”?]] my role as a researcher in the [Digital Values](https://digitalvalues.huji.ac.il/) lab. In this context, I have led two comparative multilingual studies into how the term *“values”* is constructed and used on social media in English, German, Italian, Japanese, and Korean.
+My PhD dissertation, ***What We Value When We Post About Values: The Construction of Political Values Through Social Media Discourse***, was been carried in conjunction with [[“carried out”?]] my role as a researcher in the [Digital Values](https://digitalvalues.huji.ac.il/) lab. In this context, I have led two comparative multilingual studies into how the term *“values”* is constructed and used on social media in English, German, Italian, Japanese, and Korean.
 
-On Instagram, Tommaso Trillò and co-write [[missing “I”? tense?]] “[*#Values for money? The visual and cultural construction of a keyword across Instagram language communities*](https://journals.sagepub.com/doi/full/10.1177/13678779241257531) [[Title differs from Publications page]]”. On the photo-sharing platform, we found that the term “values” is used not for ethical or political arguments, but rather as a marketing tool in line with the platform’s consumerist ethos.
+On Instagram, Tommaso Trillò I and co-write "*[#Values for money? The neoliberal construction of “values” across Instagram language communities"](https://journals.sagepub.com/doi/full/10.1177/13678779241257531)*. On the photo-sharing platform, we found that the term “values” is used not for ethical or political arguments, but rather as a marketing tool in line with the platform’s consumerist ethos.
 
-In a second, team-authored paper (currently under review [[Published in 2026 (How to Do Things with a Keyword)]]), which I led, we conducted a similar investigation using a large Twitter corpus — and found substantially different results.
+In a second, team-authored paper which I led, "*How to Do Things with a Keyword: A Cross-Cultural Analysis of the Meanings and Functions of ‘Values’ on Twitter***", [[add hyperlink [https://www.tandfonline.com/doi/epdf/10.1080/1369118X.2026.2633222?needAccess=true](https://www.tandfonline.com/doi/epdf/10.1080/1369118X.2026.2633222?needAccess=true)]]**we conducted a similar investigation using a large Twitter corpus — and found substantially different results. While "values" marked political boundaries in English, German, and Italian, the term was employed to express  individual preference and negotiate interpersonal connection in Japanese and Korean. Across languages, values conveyed avague sense of the good yet served clear discursive functions –anchoring personal identities and mediating relationshipsthrough boundary work. 
 
 ## Hypocrisy Accusations
 
