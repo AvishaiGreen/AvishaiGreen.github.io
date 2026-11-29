@@ -47,10 +47,10 @@ The band holds "Welcome!", the homepage bio, your photo, and links to Google Sch
 Below it, the Updates column lists the 3 newest updates, one line each (date and title, plus a small square thumbnail when the update has a cover image), each linking to the full post, followed by "All updates →".
 The right column has three cards, top to bottom:
 
-- (Changed 2026-11-29) The On X and On LinkedIn cards were removed. Neither platform offers a free automatic feed, and pasting each new post link by hand was too much upkeep. The band, the footer and Contact already link to both profiles. Update thumbnails on the left are 96px squares.
+- (Changed 2026-11-29) The On X and On LinkedIn cards were removed. Neither platform offers a free automatic feed, and pasting each new post link by hand was too much upkeep. The band, the footer and Contact already link to both profiles. Update thumbnails on the left are 96px squares. An update with no cover image uses the picture from its first link preview card.
 - NYT Crossword Streak. It counts up by itself every day, calculated from a start date you keep in the editor. The start date is October 8, 2023 (confirmed). The count is the number of days since that date, which matches the current site's 1,082 days on September 24, 2026. If the streak breaks, you change the start date.
 - 📚 Reading. This loads live from Goodreads' official shelf widget (user 151519050, "currently-reading" shelf), restyled to show the cover, title and author, with a link to the book. Goodreads has dropped its RSS feeds and now puts shelf pages behind a sign-in, so the widget is the only supported route. If it fails to load, the card hides.
-- 📺 Watching. A text field in the editor.
+- 📺 Watching. A text field in the editor. (Added 2026-11-29) Before each build the site looks up the show's name on TVmaze (free, no key) and shows its poster like the Reading cover, linked to the show's TVmaze page. A match counts only when TVmaze's name and the typed name contain one another. An optional "Watching poster" upload in the editor overrides the lookup, which is the route for films. With neither, the card shows the text only.
 
 ### About
 

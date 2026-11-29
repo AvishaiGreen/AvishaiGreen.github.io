@@ -12,7 +12,7 @@ Bookmark https://app.pagescms.org, sign in with GitHub, and pick this repository
 
 ## Change the homepage cards
 
-Homepage holds the crossword start date and Watching.
+Homepage holds the crossword start date and Watching. Type the show's name under Watching and the site finds its poster on TVmaze when it rebuilds. If the poster is wrong or missing (TVmaze only lists TV series, not films), upload one under "Watching poster". To go back to the automatic poster, clear that field.
 
 ## Publications
 

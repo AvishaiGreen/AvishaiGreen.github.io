@@ -17,12 +17,14 @@ function meta(html, prop) {
   return m ? decodeEntities(m[1]) : "";
 }
 
-export function parseOg(html) {
+// baseUrl (the page's address) turns a relative og:image into a full one.
+export function parseOg(html, baseUrl) {
+  const img = meta(html, "og:image");
   const ld = html.match(/"datePublished"\s*:\s*"([^"]+)"/);
   return {
     title: meta(html, "og:title"),
     description: meta(html, "og:description"),
-    image: meta(html, "og:image"),
+    image: img && baseUrl ? new URL(img, baseUrl).href : img,
     published: meta(html, "article:published_time") || (ld ? ld[1] : ""),
   };
 }

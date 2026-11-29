@@ -38,3 +38,14 @@ test("leaves relative bare links unchanged", () => {
   const html = `<p><a href="/about">/about</a></p>`;
   assert.equal(linkCards(html, {}), html);
 });
+
+test("firstCardImage: picture of the first link that becomes a card", async () => {
+  const { firstCardImage } = await import("../src/_lib/linkcards.js");
+  const V = "https://a.com/?x=1&y=2";
+  const pv = { ...previews, [V]: { title: "t", image: "https://img/v.png", host: "a.com" } };
+  assert.equal(firstCardImage(`<p>Hi</p>\n<p><a href="${U}">${U}</a></p>`, pv), "https://img/x.png");
+  assert.equal(firstCardImage(`<p><a href="https://a.com/?x=1&amp;y=2">https://a.com/?x=1&amp;y=2</a></p>`, pv), "https://img/v.png");
+  assert.equal(firstCardImage(`<p>See <a href="${U}">${U}</a> now</p>`, pv), "", "inline link is not a card");
+  assert.equal(firstCardImage(`<p><a href="https://b.com/">https://b.com/</a></p>`, pv), "", "no preview");
+  assert.equal(firstCardImage(undefined, pv), "");
+});

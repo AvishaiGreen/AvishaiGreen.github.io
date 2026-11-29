@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { linkCards } from "./src/_lib/linkcards.js";
+import { linkCards, firstCardImage } from "./src/_lib/linkcards.js";
+import { posterFor } from "./src/_lib/show.js";
 import { reviewNotes } from "./src/_lib/reviewnotes.js";
 import { boldName, groupByYear, findJournal } from "./src/_lib/pubs.js";
 import { readableDate, shortDate } from "./src/_lib/dates.js";
@@ -31,6 +32,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("shortDate", shortDate);
   eleventyConfig.addFilter("newestFirst", (arr) => [...arr].reverse());
   eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
+  eleventyConfig.addFilter("firstCardImage", (html) => firstCardImage(html, previews));
+  eleventyConfig.addFilter("posterFor", posterFor);
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

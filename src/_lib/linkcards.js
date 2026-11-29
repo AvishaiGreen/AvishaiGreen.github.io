@@ -11,8 +11,21 @@ function card(url, p) {
     `</span></a>`;
 }
 
+// A paragraph holding only a link whose text is its own address.
+const LINK_LINE = /<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g;
+
+// The picture of the first link that becomes a preview card, or "".
+export function firstCardImage(html, previews) {
+  for (const [, href, text] of String(html || "").matchAll(LINK_LINE)) {
+    if (href !== text) continue;
+    const p = previews[decodeEntities(href)];
+    if (p) return p.image || "";
+  }
+  return "";
+}
+
 export function linkCards(html, previews) {
-  return html.replace(/<p>\s*<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/g, (m, href, text) => {
+  return html.replace(LINK_LINE, (m, href, text) => {
     if (href !== text) return m;
     const url = decodeEntities(href);
     if (!/^https?:\/\//.test(url)) return m;

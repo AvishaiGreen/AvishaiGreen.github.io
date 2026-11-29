@@ -5,5 +5,12 @@
     "image": "https://snworksceo.imgix.net/drt/fad5ecec-4055-4961-8f49-53917913a51a.sized-1000x1000.png?w=800&h=600",
     "published": "",
     "host": "thedartmouth.com"
+  },
+  "https://llmsforsocialscience.net/": {
+    "title": "Oxford LLMs",
+    "description": "Research, teaching, and community for social scientists working with language models.",
+    "image": "https://llmsforsocialscience.net/img/logo/logo_llms_dark.jpg",
+    "published": "",
+    "host": "llmsforsocialscience.net"
   }
 }

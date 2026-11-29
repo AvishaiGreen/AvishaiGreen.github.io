@@ -16,7 +16,7 @@ nav: home
   <div class="news">
     <h2>Updates</h2>
     {% for post in (collections.updates or []) | newestFirst | head(3) %}
-    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span><b>{{ post.data.title }}</b>{% if post.data.image %}<img class="thumb" src="{{ post.data.image }}" alt="" width="96" height="96" loading="lazy">{% endif %}</a>
+    <a class="item" href="{{ post.url }}"><span>{{ post.date | shortDate }}</span><b>{{ post.data.title }}</b>{% set thumb = post.data.image or (post.content | firstCardImage) %}{% if thumb %}<img class="thumb" src="{{ thumb }}" alt="" width="96" height="96" loading="lazy">{% endif %}</a>
     {% endfor %}
     <a class="more" href="/updates/">All updates →</a>
   </div>
@@ -36,7 +36,15 @@ nav: home
     </div>
 
     {% if home.watching %}
-    <div class="card"><span class="lbl">📺 Watching:</span><div>{{ home.watching }}</div></div>
+    {% set poster = home | posterFor(show) %}
+    <div class="card watching">
+      <span class="lbl">📺 Watching:</span>
+      {% if poster %}
+      {% if poster.url %}<a class="book" href="{{ poster.url }}" target="_blank" rel="noopener">{% else %}<div class="book">{% endif %}<img src="{{ poster.image }}" alt="" width="54" height="82" loading="lazy"><div class="t">{{ home.watching | trim }}</div>{% if poster.url %}</a>{% else %}</div>{% endif %}
+      {% else %}
+      <div>{{ home.watching }}</div>
+      {% endif %}
+    </div>
     {% endif %}
   </div>
 </div>

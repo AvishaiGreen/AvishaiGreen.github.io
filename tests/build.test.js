@@ -5,6 +5,7 @@ import { buildOnce, read, exists } from "./helpers/build.js";
 import site from "../src/_data/site.json" with { type: "json" };
 import pubs from "../src/_data/publications.json" with { type: "json" };
 import home from "../src/_data/home.json" with { type: "json" };
+import show from "../src/_data/show.json" with { type: "json" };
 
 before(buildOnce);
 
@@ -52,8 +53,19 @@ test("home: an update with a cover image shows a thumbnail, others don't", () =>
   const items = read("index.html").match(/<a class="item"[\s\S]*?<\/a>/g);
   const cpac = items.find((i) => i.includes("Presented CPAC"));
   assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" width="96" height="96" loading="lazy">/);
+});
+
+test("home: an update without a cover image uses its preview card's picture", () => {
+  const items = read("index.html").match(/<a class="item"[\s\S]*?<\/a>/g);
   const dartmouth = items.find((i) => i.includes("Spoke to The Dartmouth"));
-  assert.doesNotMatch(dartmouth, /<img/);
+  assert.match(dartmouth, /<img class="thumb" src="https:\/\/snworksceo\.imgix\.net\/[^"]+" alt="" width="96" height="96" loading="lazy">/);
+});
+
+test("home: Watching shows the show's poster, linked to its TVmaze page", () => {
+  const card = read("index.html").match(/<div class="card watching">[\s\S]*?<\/div>\s*<\/div>/)[0];
+  assert.ok(show.image && show.query === home.watching.trim(), "show.json matches Watching");
+  assert.ok(card.includes(`<a class="book" href="${show.url}" target="_blank" rel="noopener"><img src="${show.image}" alt="" width="54" height="82" loading="lazy">`), card);
+  assert.ok(card.includes(`<div class="t">${home.watching.trim()}</div>`), "title");
 });
 
 test("about: owner's text, photo", () => {
@@ -129,7 +141,7 @@ test("Pages CMS config references existing paths and fields", () => {
     assert.ok(cfg.includes(p), p);
     assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), `missing ${p}`);
   }
-  for (const f of ["streak_start", "watching", "email", "goatcounter", "icon", "color", "permalink"]) {
+  for (const f of ["streak_start", "watching", "watching_poster", "email", "goatcounter", "icon", "color", "permalink"]) {
     assert.ok(cfg.includes(f), f);
   }
   for (const f of ["latest_tweet", "latest_linkedin"]) assert.ok(!cfg.includes(f), `${f} still in editor`);

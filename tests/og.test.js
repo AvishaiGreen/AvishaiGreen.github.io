@@ -27,3 +27,10 @@ test("parses a LinkedIn post including JSON-LD date and multi-line text", () => 
 test("returns empty strings when nothing is present", () => {
   assert.deepEqual(parseOg("<html></html>"), { title: "", description: "", image: "", published: "" });
 });
+
+test("a relative og:image is resolved against the page address", () => {
+  const html = '<meta property="og:title" content="T"><meta property="og:image" content="/img/logo/a.jpg">';
+  assert.equal(parseOg(html, "https://llmsforsocialscience.net/").image, "https://llmsforsocialscience.net/img/logo/a.jpg");
+  assert.equal(parseOg('<meta property="og:image" content="https://cdn.x/a.jpg">', "https://b.com/p").image, "https://cdn.x/a.jpg");
+  assert.equal(parseOg("<html></html>", "https://b.com/").image, "");
+});
