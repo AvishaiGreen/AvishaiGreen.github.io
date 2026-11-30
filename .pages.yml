@@ -108,6 +108,8 @@ content:
       - { name: email, label: Email address, type: string }
       - { name: bio, label: Homepage bio, type: text }
       - { name: goatcounter, label: GoatCounter code, type: string }
+      - { name: google_verification, label: Google Search Console code (paste the HTML tag Google gives you), type: string }
+      - { name: url, label: Site address, type: string, hidden: true }
       - name: links
         label: Links under the bio and in the footer
         type: object
