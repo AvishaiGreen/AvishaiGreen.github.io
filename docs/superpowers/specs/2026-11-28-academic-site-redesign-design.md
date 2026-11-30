@@ -1,7 +1,7 @@
 # Academic website: redesign and move to GitHub Pages
 
 Date: 2026-11-28
-Status: approved 2026-11-28
+Status: approved 2026-11-28; built and live at https://avishaigreen.github.io/; switch-over approved 2026-11-29
 Current site: https://greenavishai.wordpress.com/ (it stays live and unchanged until you approve the switch)
 
 ## 1. Goals and ground rules
