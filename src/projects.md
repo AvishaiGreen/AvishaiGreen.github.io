@@ -4,6 +4,14 @@ title: Projects
 nav: projects
 permalink: /projects/
 ---
+# (Un)Truthfulness in Political Discourse
+
+My interest in perceptions of truthfullnes in political discourse is expressed in several reseach projects:
+
+## Election Misinformation
+
+In Dartmouth, I am colloborating with Professor Brendan Nyhan and other colleagues on a study of 2020 election-related misinformation on social media. Results forthcoming.
+
 ## Populism & Truthfulness
 
 I’ve long been interested in two defining strands of the era we live in: post-truth politics, the rise of populism — and the connection between them.
@@ -22,7 +30,12 @@ A collaboration that began at the 2023 International Communication Association (
 
 As part of my PhD project, I solo-authored the paper ***“Some Values you Have”: Hypocrisy Accusations in American Political Digital Spheres"**,*  in which I utilize NLP tools in order to study partisan accusations of hypocrisy on American Twitter. I am expanding the scope of this paper towards publication. 
 
-## “Values” in Social Media
+# Trends in Conservative Thought - CPAC Study
+
+Together with professor Noam Gidron, I am carrying out a study of 30 years of speeches of the Conservative Political Action Conference. In the working paper "***Salience over Position, Conversion with Replacement: The Shift from Fusionism to MAGA in CPAC Speeches",*** I employ NLP to extract paragraph-level positions frim the speech corpus, measure changes in stance and salience, and analyze the effect of Donald Trump on these rhetorical processes.   
+
+
+# “Values” in Social Media
 
 My PhD dissertation, ***What We Value When We Post About Values: The Construction of Political Values Through Social Media Discourse***, was carried in conjunction with my role as a researcher in the [Digital Values](https://digitalvalues.huji.ac.il/) lab. In this context, I have led two comparative multilingual studies into how the term *“values”* is constructed and used on social media in English, German, Italian, Japanese, and Korean.
 
