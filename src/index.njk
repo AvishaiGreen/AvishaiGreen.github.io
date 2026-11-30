@@ -46,6 +46,20 @@ nav: home
       {% endif %}
     </div>
     {% endif %}
+
+    {% if home.latest_linkedin %}
+    {% set lp = previews[home.latest_linkedin] %}
+    <div class="card lin">
+      <span class="lbl">On LinkedIn</span>
+      {% if lp %}
+      <a class="lpost" href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">
+        <div class="lhead">{% include "icons/linkedin.svg" %}<div><b>{{ site.name }}</b>{% if lp.published %}<small>{{ lp.published | shortDate }}</small>{% endif %}</div></div>
+        <div class="lbody">{% if lp.image %}<img class="limg" src="{{ lp.image }}" alt="" width="72" height="72" loading="lazy">{% endif %}<p class="ltext">{{ lp.description }}</p></div>
+      </a>
+      {% endif %}
+      <div class="card-links"><a href="{{ home.latest_linkedin }}" target="_blank" rel="noopener">Read post →</a><a href="https://www.linkedin.com/in/avishai-green-b92696a7/">Avishai Green on LinkedIn →</a></div>
+    </div>
+    {% endif %}
   </div>
 </div>
 

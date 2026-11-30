@@ -28,6 +28,7 @@ content:
       - { name: streak_start, label: Crossword streak start date, type: date }
       - { name: watching, label: Watching, type: string }
       - { name: watching_poster, label: Watching poster (optional; leave empty and the site finds it), type: image }
+      - { name: latest_linkedin, label: LinkedIn post to show (paste the post's link), type: string }
 
   - name: publications
     label: Publications

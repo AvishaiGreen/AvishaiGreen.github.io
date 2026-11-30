@@ -6,11 +6,11 @@ permalink: /projects/
 ---
 # (Un)Truthfulness in Political Discourse
 
-My interest in perceptions of truthfullnes in political discourse is expressed in several reseach projects:
+My interest in perceptions of truthfulness in political discourse is expressed in several research projects:
 
 ## Election Misinformation
 
-In Dartmouth, I am colloborating with Professor Brendan Nyhan and other colleagues on a study of 2020 election-related misinformation on social media. Results forthcoming.
+In Dartmouth, I am collaborating with Professor Brendan Nyhan and other colleagues on a study of 2020 election-related misinformation on social media. Results forthcoming.
 
 ## Populism & Truthfulness
 
@@ -32,7 +32,7 @@ As part of my PhD project, I solo-authored the paper ***“Some Values you Have�
 
 # Trends in Conservative Thought - CPAC Study
 
-Together with professor Noam Gidron, I am carrying out a study of 30 years of speeches of the Conservative Political Action Conference. In the working paper "***Salience over Position, Conversion with Replacement: The Shift from Fusionism to MAGA in CPAC Speeches",*** I employ NLP to extract paragraph-level positions frim the speech corpus, measure changes in stance and salience, and analyze the effect of Donald Trump on these rhetorical processes.   
+Together with professor Noam Gidron, I am carrying out a study of 30 years of speeches of the Conservative Political Action Conference. In the working paper "***Salience over Position, Conversion with Replacement: The Shift from Fusionism to MAGA in CPAC Speeches",*** I employ NLP to extract paragraph-level positions from the speech corpus, measure changes in stance and salience, and analyze the effect of Donald Trump on these rhetorical processes.   
 
 
 # “Values” in Social Media

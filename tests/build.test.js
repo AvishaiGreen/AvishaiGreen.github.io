@@ -5,6 +5,7 @@ import { buildOnce, read, exists } from "./helpers/build.js";
 import site from "../src/_data/site.json" with { type: "json" };
 import pubs from "../src/_data/publications.json" with { type: "json" };
 import home from "../src/_data/home.json" with { type: "json" };
+import cv from "../src/_data/cv.json" with { type: "json" };
 import show from "../src/_data/show.json" with { type: "json" };
 
 before(buildOnce);
@@ -24,7 +25,8 @@ test("layout has header menu, CV link, footer and assets", () => {
   const html = read("index.html");
   const menu = [...html.match(/<nav id="nav">[\s\S]*?<\/nav>/)[0].matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
   assert.deepEqual(menu, ["About", "Projects", "Publications", "Teaching", "CV", "Updates", "Contact"]);
-  assert.match(html, /href="\/cv\/avishai-green-cv\.pdf"/);
+  assert.ok(html.includes(`<a href="${cv.file}">CV</a>`), "CV link");
+  assert.ok(existsSync(new URL(`../src${cv.file}`, import.meta.url)), "CV file exists");
   assert.match(html, /<footer/);
   assert.match(html, /href="\/assets\/css\/site\.css\?v=[a-z0-9]+"/);
   assert.match(html, /src="\/assets\/js\/site\.js\?v=[a-z0-9]+"/);
@@ -48,12 +50,22 @@ test("home: band, streak, reading, watching", () => {
   assert.ok(html.includes(home.watching.trim()), "watching");
 });
 
-test("home: no X or LinkedIn post cards", () => {
+test("home: no X card", () => {
   const html = read("index.html");
   assert.ok(!html.includes('class="card x"'), "x card");
-  assert.ok(!html.includes('class="card lin"'), "linkedin card");
   assert.ok(!html.includes("platform.twitter.com/widgets.js"), "x embed script");
-  assert.ok(!("latest_tweet" in home) && !("latest_linkedin" in home), "home.json fields");
+  assert.ok(!("latest_tweet" in home), "home.json field");
+});
+
+test("home: LinkedIn card shows the pasted post, height-capped, with Read post and profile links", () => {
+  const html = read("index.html");
+  const lin = html.match(/<div class="card lin">[\s\S]*?<div class="card-links">[\s\S]*?<\/div>/)[0];
+  assert.match(lin, /<span class="lbl">On LinkedIn<\/span>/);
+  assert.match(lin, /<div class="lbody">(<img class="limg"[^>]*>)?<p class="ltext">/);
+  assert.ok(lin.includes(`<a class="lpost" href="${home.latest_linkedin}" target="_blank" rel="noopener">`), "post link");
+  assert.ok(lin.includes(`<a href="${home.latest_linkedin}" target="_blank" rel="noopener">Read post →</a>`), "read link");
+  assert.ok(lin.includes(`<a href="https://www.linkedin.com/in/avishai-green-b92696a7/">Avishai Green on LinkedIn →</a>`), "profile link");
+  assert.ok(!/<div class="links">\s*<a href="[^"]*linkedin/.test(html), "card links don't reuse the band's .links class");
 });
 
 test("home: an update with a cover image shows a thumbnail, others don't", () => {
@@ -96,7 +108,7 @@ test("teaching: own page, marked current in the menu, editable in Pages CMS", ()
 test("projects: three sections, spelling fixed, links kept", () => {
   const html = read("projects/index.html");
   for (const h of ["Populism &amp; Truthfulness", "“Values” in Social Media", "Hypocrisy Accusations"]) assert.ok(html.includes(h), h);
-  for (const bad of ["empiricaly", "Maching", "multinigual", "paltfrom", "ubiqitous", "colloboration", "Trilllò", "ther term", "avague", "relationshipsthrough"]) assert.ok(!html.includes(bad), bad);
+  for (const bad of ["empiricaly", "Maching", "multinigual", "paltfrom", "ubiqitous", "colloboration", "Trilllò", "ther term", "avague", "relationshipsthrough", "truthfullnes", "reseach", "colloborating", "frim "]) assert.ok(!html.includes(bad), bad);
   assert.match(html, /papers\.ssrn\.com\/sol3\/papers\.cfm\?abstract_id=3382161/);
   assert.match(html, /arxiv\.org\/abs\/2409\.16807/);
   assert.ok(!html.replace(/<[^>]+>/g, "").includes("**"), "stray ** shown to visitors");
@@ -150,10 +162,10 @@ test("Pages CMS config references existing paths and fields", () => {
     assert.ok(cfg.includes(p), p);
     assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), `missing ${p}`);
   }
-  for (const f of ["streak_start", "watching", "watching_poster", "email", "goatcounter", "icon", "color", "permalink"]) {
+  for (const f of ["streak_start", "watching", "watching_poster", "latest_linkedin", "email", "goatcounter", "icon", "color", "permalink"]) {
     assert.ok(cfg.includes(f), f);
   }
-  for (const f of ["latest_tweet", "latest_linkedin"]) assert.ok(!cfg.includes(f), `${f} still in editor`);
+  assert.ok(!cfg.includes("latest_tweet"), "latest_tweet still in editor");
 });
 
 test("no [[ review note brackets reach visitors", () => {

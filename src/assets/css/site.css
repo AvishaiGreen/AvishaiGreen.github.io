@@ -59,6 +59,16 @@ img { max-width: 100%; }
 .book img { width: 54px; height: 82px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .book .t { font-family: Fraunces, Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.25; }
 .book .au { font-size: 14px; color: #555; margin-top: 3px; }
+.card-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.card-links a { color: #18392b; }
+.lpost { display: block; border: 1px solid #e1e8ed; border-radius: 12px; padding: 12px 14px; }
+.lhead { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.lhead .ico { width: 26px; height: 26px; flex: none; color: #0A66C2; }
+.lhead b { display: block; font-size: 14.5px; }
+.lhead small { color: #666; font-size: 12.5px; }
+.lbody { display: flex; gap: 12px; align-items: flex-start; }
+.ltext { font-size: 14.5px; line-height: 1.45; margin: 0; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.limg { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; display: block; flex: none; }
 #gr_custom_widget_1 { display: none; }
 
 /* publications */

@@ -16,6 +16,9 @@ function collectUrls() {
       if (u) urls.add(u);
     }
   }
+  // The LinkedIn post pasted under Homepage, shown as the On LinkedIn card.
+  const home = JSON.parse(readFileSync("src/_data/home.json", "utf8"));
+  if (home.latest_linkedin) urls.add(home.latest_linkedin);
   return [...urls];
 }
 
