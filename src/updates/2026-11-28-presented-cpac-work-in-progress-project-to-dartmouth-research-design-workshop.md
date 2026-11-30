@@ -5,4 +5,4 @@ image: /uploads/Avishai's November talk cropped.jpeg.webp
 ---
 [https://qss.dartmouth.edu/news/2026/11/avishai-green-presents-stance-or-salience-talk](https://qss.dartmouth.edu/news/2026/11/avishai-green-presents-stance-or-salience-talk)
 
-Was excited and happy to share some of my previous work with my new colleagues at Dartmouth. Was a very engaging and enjoyable presentation, got lots of valuable feedback!
+Was excited and happy to share ongoing work with my new colleagues at Dartmouth. Was a very engaging and enjoyable presentation, got lots of valuable feedback!
