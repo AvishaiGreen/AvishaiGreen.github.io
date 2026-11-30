@@ -34,3 +34,11 @@ test("a LinkedIn feed URL redirected to authwall is blocked", () => {
     true
   );
 });
+
+test("LinkedIn's own short links may lead to linkedin.com, and nowhere else", () => {
+  const s = "https://lnkd.in/p/eB28YYTE";
+  assert.equal(isBlockedRedirect(s, "https://www.linkedin.com/posts/avishai-green_x-share-1-xN6O/?utm_source=share"), false);
+  assert.equal(isBlockedRedirect(s, "https://www.linkedin.com/authwall?trk=x"), true);
+  assert.equal(isBlockedRedirect(s, "https://example.com/a"), true);
+  assert.equal(isBlockedRedirect("https://bit.ly/x", "https://www.linkedin.com/posts/x"), true);
+});

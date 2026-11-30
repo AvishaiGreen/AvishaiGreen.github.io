@@ -9,7 +9,7 @@ import { readableDate, shortDate } from "./src/_lib/dates.js";
 let previews = {};
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/uploads": "uploads", "src/cv": "cv" });
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/uploads": "uploads" });
   eleventyConfig.amendLibrary("md", (md) => md.set({ linkify: true, html: true, typographer: false }));
 
   eleventyConfig.on("eleventy.before", () => {
