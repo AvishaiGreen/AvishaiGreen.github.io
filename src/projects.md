@@ -30,7 +30,7 @@ A collaboration that began at the 2023 International Communication Association (
 
 As part of my PhD project, I solo-authored the paper ***“Some Values you Have”: Hypocrisy Accusations in American Political Digital Spheres"**,*  in which I utilize NLP tools in order to study partisan accusations of hypocrisy on American Twitter. I am expanding the scope of this paper towards publication. 
 
-# Trends in Conservative Thought - CPAC Study
+# Trends in Conservative Thought: CPAC Study
 
 Together with professor Noam Gidron, I am carrying out a study of 30 years of speeches of the Conservative Political Action Conference. In the working paper "***Salience over Position, Conversion with Replacement: The Shift from Fusionism to MAGA in CPAC Speeches",*** I employ NLP to extract paragraph-level positions from the speech corpus, measure changes in stance and salience, and analyze the effect of Donald Trump on these rhetorical processes.   
 
