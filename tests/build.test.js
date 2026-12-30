@@ -68,10 +68,21 @@ test("home: LinkedIn card shows the pasted post, height-capped, with Read post a
   assert.ok(!/<div class="links">\s*<a href="[^"]*linkedin/.test(html), "card links don't reuse the band's .links class");
 });
 
-test("home: an update with a cover image shows a thumbnail, others don't", () => {
+test("home: updates with a cover image show it as a thumbnail", () => {
+  // Read the images from the updates themselves, since they get swapped in Pages CMS.
   const items = read("index.html").match(/<a class="item"[\s\S]*?<\/a>/g);
-  const cpac = items.find((i) => i.includes("Presented CPAC"));
-  assert.match(cpac, /<img class="thumb" src="\/uploads\/WhatsApp Image 2026-11-13 at 3\.30\.13 PM\.jpeg" alt="" width="96" height="96" loading="lazy">/);
+  const dir = new URL("../src/updates/", import.meta.url);
+  let checked = 0;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
+    const image = readFileSync(new URL(file, dir), "utf8").split(/^---\s*$/m)[1].match(/^image: *(\S.*?)\s*$/m)?.[1].replace(/^"(.*)"$/, "$1");
+    const url = "/updates/" + file.replace(/^\d{4}-\d{2}-\d{2}-|\.md$/g, "") + "/";
+    const item = items.find((i) => i.includes('href="' + url + '"'));
+    if (!image || !item) continue;
+    const src = image.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
+    assert.ok(item.includes('<img class="thumb" src="' + src + '" alt="" width="96" height="96" loading="lazy">'), item);
+    checked++;
+  }
+  assert.ok(checked > 0, "at least one update on the homepage has a cover image");
 });
 
 test("home: an update without a cover image uses its preview card's picture", () => {
